@@ -1,0 +1,375 @@
+{
+  "extensionName": {
+    "message": "Wangle.AI Media"
+  },
+  "extensionDescription": {
+    "message": "Hand downloads, videos and links to the Wangle.AI Media."
+  },
+  "extensionOptions": {
+    "message": "Wangle.AI Media — Extension options"
+  },
+  "downloadManager": {
+    "message": "Download manager"
+  },
+  "connected": {
+    "message": "Connected"
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "notConnected": {
+    "message": "Not connected"
+  },
+  "integrationMissing": {
+    "message": "Browser integration isn’t installed"
+  },
+  "prismUnreachable": {
+    "message": "Wangle.AI Media isn’t reachable"
+  },
+  "repairHint": {
+    "message": "Fix: open Wangle.AI Media › Settings › Browser integration and click Repair."
+  },
+  "startOrRepairHint": {
+    "message": "Start Wangle.AI Media, or open Wangle.AI Media › Settings › Browser integration › Repair. Downloads stay in the browser meanwhile."
+  },
+  "details": {
+    "message": "Details: $value1$",
+    "placeholders": {
+      "value1": {
+        "content": "$1"
+      }
+    }
+  },
+  "startPrism": {
+    "message": "Start Wangle.AI Media"
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "captureDownloads": {
+    "message": "Capture downloads"
+  },
+  "disabledInSettings": {
+    "message": "Disabled in settings"
+  },
+  "capturePaused": {
+    "message": "Paused — the browser downloads files itself"
+  },
+  "matchingOpenInPrism": {
+    "message": "Matching files open in Wangle.AI Media"
+  },
+  "pauseCapture": {
+    "message": "Pause capture"
+  },
+  "mediaOnPage": {
+    "message": "Media on this page"
+  },
+  "download": {
+    "message": "Download"
+  },
+  "noMedia": {
+    "message": "No media detected yet"
+  },
+  "playMediaHint": {
+    "message": "Play a video or audio on the page and it will show up here."
+  },
+  "allLinks": {
+    "message": "All links"
+  },
+  "allImages": {
+    "message": "All images"
+  },
+  "allVideos": {
+    "message": "All videos"
+  },
+  "openPrism": {
+    "message": "Open Wangle.AI Media"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "sentToPrism": {
+    "message": "Sent to Wangle.AI Media"
+  },
+  "sentOne": {
+    "message": "Sent 1 item to Wangle.AI Media"
+  },
+  "sentMany": {
+    "message": "Sent $value1$ items to Wangle.AI Media",
+    "placeholders": {
+      "value1": {
+        "content": "$1"
+      }
+    }
+  },
+  "nothingFound": {
+    "message": "Nothing found on this page"
+  },
+  "somethingWentWrong": {
+    "message": "Something went wrong"
+  },
+  "extensionRestarting": {
+    "message": "Wangle.AI Media extension is restarting — try again"
+  },
+  "browserIntegration": {
+    "message": "Wangle.AI Media browser integration"
+  },
+  "settingsFollowApp": {
+    "message": "Settings follow the Wangle.AI Media app."
+  },
+  "syncFromPrism": {
+    "message": "Sync from Wangle.AI Media"
+  },
+  "captureHint": {
+    "message": "Hand matching browser downloads to Wangle.AI Media."
+  },
+  "showVideoButton": {
+    "message": "Show “Download” button on videos"
+  },
+  "showVideoButtonHint": {
+    "message": "A floating button appears when you hover a video."
+  },
+  "smallButton": {
+    "message": "Small button"
+  },
+  "smallButtonHint": {
+    "message": "Just a round Wangle.AI Media icon, to cover less of the video."
+  },
+  "bypassKey": {
+    "message": "Bypass key"
+  },
+  "bypassKeyHint": {
+    "message": "Hold this key while clicking a link to let the browser download it."
+  },
+  "none": {
+    "message": "None"
+  },
+  "captureFileTypes": {
+    "message": "File types to capture"
+  },
+  "captureFileTypesHint": {
+    "message": "Extensions separated by spaces. Wildcards allowed (e.g. $value1$).",
+    "placeholders": {
+      "value1": {
+        "content": "$1"
+      }
+    }
+  },
+  "captureMimeTypes": {
+    "message": "MIME types to capture"
+  },
+  "captureMimeTypesHint": {
+    "message": "One per line. Entries ending in $value1$, $value2$ or $value3$ are prefixes.",
+    "placeholders": {
+      "value1": {
+        "content": "$1"
+      },
+      "value2": {
+        "content": "$2"
+      },
+      "value3": {
+        "content": "$3"
+      }
+    }
+  },
+  "minSize": {
+    "message": "Minimum size (KB)"
+  },
+  "minSizeHint": {
+    "message": "Smaller downloads (when the size is known) stay in the browser. 0 = no limit."
+  },
+  "excludeSites": {
+    "message": "Never capture on these sites"
+  },
+  "excludeSitesHint": {
+    "message": "One per line: $value1$, $value2$ or $value3$.",
+    "placeholders": {
+      "value1": {
+        "content": "$1"
+      },
+      "value2": {
+        "content": "$2"
+      },
+      "value3": {
+        "content": "$3"
+      }
+    }
+  },
+  "videoSites": {
+    "message": "Sites resolved by Wangle.AI Media (quality picker)"
+  },
+  "videoSitesHint": {
+    "message": "On these sites the video button asks the app for available formats."
+  },
+  "resetDefaults": {
+    "message": "Reset to defaults"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "localOverridesApp": {
+    "message": "Settings follow the Wangle.AI Media app$value1$. Saving here overrides them locally.",
+    "placeholders": {
+      "value1": {
+        "content": "$1"
+      }
+    }
+  },
+  "usingLocalSettings": {
+    "message": "Using local settings. “Sync from Wangle.AI Media” goes back to the app’s settings."
+  },
+  "saved": {
+    "message": "Saved."
+  },
+  "couldNotSave": {
+    "message": "Could not save."
+  },
+  "defaultsRestored": {
+    "message": "Defaults restored — click Save to keep them."
+  },
+  "askingPrism": {
+    "message": "Asking Wangle.AI Media…"
+  },
+  "settingsSynced": {
+    "message": "Settings synced from Wangle.AI Media."
+  },
+  "syncFailed": {
+    "message": "Couldn’t reach Wangle.AI Media: $value1$. Is the app running?",
+    "placeholders": {
+      "value1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noAnswer": {
+    "message": "no answer"
+  },
+  "downloadWithPrism": {
+    "message": "Download with Wangle.AI Media"
+  },
+  "downloadSelectionWithPrism": {
+    "message": "Download selection links with Wangle.AI Media"
+  },
+  "downloadAllLinksWithPrism": {
+    "message": "Download all links with Wangle.AI Media"
+  },
+  "downloadAllImagesWithPrism": {
+    "message": "Download all images with Wangle.AI Media"
+  },
+  "downloadAllVideosWithPrism": {
+    "message": "Download all videos with Wangle.AI Media"
+  },
+  "downloadThisVideo": {
+    "message": "Download this video with Wangle.AI Media"
+  },
+  "hidePrismForVideo": {
+    "message": "Hide Wangle.AI Media for this video"
+  },
+  "hidePrismUntilReload": {
+    "message": "Hide Wangle.AI Media for this video until the page is reloaded"
+  },
+  "findingQualities": {
+    "message": "Finding qualities…"
+  },
+  "bestQuality": {
+    "message": "Best quality"
+  },
+  "downloadBeforeList": {
+    "message": "Download now, without waiting for the list"
+  },
+  "detected": {
+    "message": "Detected"
+  },
+  "overlayRestarting": {
+    "message": "Wangle.AI Media extension is restarting — try again in a moment."
+  },
+  "thisVideo": {
+    "message": "This video"
+  },
+  "video": {
+    "message": "Video"
+  },
+  "audioOnly": {
+    "message": "Audio only"
+  },
+  "audio": {
+    "message": "Audio"
+  },
+  "stream": {
+    "message": "Stream"
+  },
+  "otherStreams": {
+    "message": "Other streams on this page"
+  },
+  "streamsOnPage": {
+    "message": "Streams on this page"
+  },
+  "noStreams": {
+    "message": "No downloadable stream found yet — start playback and try again."
+  },
+  "sending": {
+    "message": "Sending…"
+  },
+  "prismUnavailable": {
+    "message": "Wangle.AI Media unavailable"
+  },
+  "failed": {
+    "message": "Failed"
+  },
+  "couldNotReachPrism": {
+    "message": "Could not reach Wangle.AI Media"
+  },
+  "badgeUnreachable": {
+    "message": "not reachable"
+  },
+  "badgeMissing": {
+    "message": "browser integration not installed"
+  },
+  "downloadKept": {
+    "message": "download kept in browser ($value1$)",
+    "placeholders": {
+      "value1": {
+        "content": "$1"
+      }
+    }
+  },
+  "videoIntegrationMissing": {
+    "message": "Browser integration is not installed — open Wangle.AI Media › Settings › Browser integration."
+  },
+  "videoPrismNotRunning": {
+    "message": "Wangle.AI Media isn't running — showing streams found on this page."
+  },
+  "videoProbeTimeout": {
+    "message": "Wangle.AI Media took too long to read this page — showing streams found on this page."
+  },
+  "videoCookiesFailed": {
+    "message": "Wangle.AI Media couldn't read your browser's cookies (Settings › Video & streams › Cookies from browser) — showing streams found on this page."
+  },
+  "videoLoginRequired": {
+    "message": "This video needs you to be signed in: sign in to the site in this browser and try again."
+  },
+  "videoFormatsFailed": {
+    "message": "Wangle.AI Media couldn't get this video's formats — showing streams found on this page (some may be video or audio only)."
+  },
+  "videoSiteExcluded": {
+    "message": "Wangle.AI Media is off on this site (Never capture on these sites)."
+  },
+  "videoNoFormats": {
+    "message": "Wangle.AI Media found no downloadable formats on this page."
+  },
+  "videoDeclined": {
+    "message": "Wangle.AI Media declined the video"
+  },
+  "mediaGone": {
+    "message": "media item is gone (page navigated?)"
+  },
+  "clearMedia": {
+    "message": "Clear"
+  },
+  "clearMediaHint": {
+    "message": "Clear the list. Media the page plays next shows up again."
+  },
+  "quality": {
+    "message": "Quality"
+  }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wangle.AI Media MSI fragment: browser native messaging registration + magnet: handler.
+     Linked into Tauri's WiX template through bundle.windows.wix.fragmentPaths and
+     componentRefs (WangleMediaHostRegistration). -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="WangleMediaHostRegistration" Guid="833CA57D-3DE8-4147-9B6A-DA4EF7F8553E">
+        <RegistryKey Root="HKCU" Key="Software\Classes\magnet">
+          <RegistryValue Type="string" Value="URL:Magnet link" KeyPath="yes" />
+          <RegistryValue Name="URL Protocol" Type="string" Value="" />
+        </RegistryKey>
+        <RegistryValue Root="HKCU" Key="Software\Classes\magnet\DefaultIcon" Type="string" Value="[INSTALLDIR]wangle-media.exe,0" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\magnet\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]wangle-media.exe&quot; &quot;%1&quot;" />
+      </Component>
+    </DirectoryRef>
+
+    <!-- Run as the installing user (Impersonate) so HKCU and %APPDATA% are the user's. -->
+    <CustomAction Id="WangleMediaRegisterHost" Directory="INSTALLDIR"
+                  ExeCommand="&quot;[INSTALLDIR]wangle-media-host.exe&quot; register"
+                  Execute="deferred" Impersonate="yes" Return="ignore" />
+    <CustomAction Id="WangleMediaUnregisterHost" Directory="INSTALLDIR"
+                  ExeCommand="&quot;[INSTALLDIR]wangle-media-host.exe&quot; unregister"
+                  Execute="deferred" Impersonate="yes" Return="ignore" />
+    <!-- The browser keeps wangle-media-host.exe running while the extension is connected;
+         stop it so the file can be replaced or removed (the extension reconnects by itself). -->
+    <CustomAction Id="WangleMediaStopHost" Directory="TARGETDIR"
+                  ExeCommand="&quot;[SystemFolder]taskkill.exe&quot; /F /IM wangle-media-host.exe"
+                  Execute="immediate" Return="ignore" />
+    <InstallExecuteSequence>
+      <Custom Action="WangleMediaStopHost" Before="InstallValidate" />
+      <Custom Action="WangleMediaRegisterHost" Before="InstallFinalize">NOT REMOVE</Custom>
+      <Custom Action="WangleMediaUnregisterHost" Before="RemoveFiles">REMOVE="ALL"</Custom>
+    </InstallExecuteSequence>
+  </Fragment>
+</Wix>
