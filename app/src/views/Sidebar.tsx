@@ -69,6 +69,7 @@ export function Sidebar() {
   const c = useMemo(() => counts({ items } as AppState), [items]);
   const categories = useApp((s) => s.categories);
   const showCategories = useApp((s) => s.settings?.appearance.showCategories ?? true);
+  const categoriesExpanded = useUi((s) => s.categoriesExpanded);
   // A category hidden from the sidebar can't stay the view nobody can leave by its own entry.
   useEffect(() => {
     if (!showCategories && useApp.getState().view.kind === "category") useApp.getState().setView({ kind: "all" });
@@ -108,7 +109,7 @@ export function Sidebar() {
       nav.removeEventListener("scroll", check);
       ro.disconnect();
     };
-  }, [categories.length, queues.length, projects.length]);
+  }, [categories.length, queues.length, projects.length, showCategories, showQueues, showGrabber, hiddenSidebar]);
 
   const categoryMenu = (id: string) => (e: React.MouseEvent) => {
     const cat = useApp.getState().categories.find((x) => x.id === id);
@@ -155,18 +156,36 @@ export function Sidebar() {
         <NavItem view={{ kind: "all" }} icon="all" label={t("All downloads")} extra={<Count n={c.all} />} />
         <NavItem view={{ kind: "status", id: "unfinished" }} icon="unfinished" label={t("Unfinished")} extra={<Count n={c.unfinished} />} />
         <NavItem view={{ kind: "status", id: "finished" }} icon="finished" label={t("Finished")} extra={<Count n={c.finished} />} />
+        {!hidden.has("tools") && <NavItem view={{ kind: "reup" }} icon="video" label={t("Reup Studio")} />}
 
-        {showCategories && <Section title={t("Categories")} onAdd={() => ui().openDialog({ kind: "category" })} addLabel={t("New category")} />}
-        {showCategories && categories.map((cat) => (
-          <NavItem
-            key={cat.id}
-            view={{ kind: "category", id: cat.id }}
-            icon={categoryIcon(cat)}
-            label={displayName(cat.name)}
-            extra={<Count n={c.byCategory[cat.id] ?? 0} />}
-            onContext={categoryMenu(cat.id)}
-          />
-        ))}
+        {showCategories && (
+          <>
+            <div className="side-section side-section--categories">
+              <button type="button" className="side-section__toggle" aria-label={t("Categories")}
+                data-tip={rail ? t("Categories") : undefined} aria-expanded={categoriesExpanded} aria-controls="sidebar-categories"
+                onClick={() => ui().setCategoriesExpanded(!categoriesExpanded)}>
+                <Icon name={rail ? "grid" : "chevron-right"} size={14} className="side-section__chevron" />
+                <span className="t-overline">{t("Categories")}</span>
+              </button>
+              <button type="button" className="side-section__add" aria-label={t("New category")} data-tip={t("New category")}
+                onClick={() => ui().openDialog({ kind: "category" })}>
+                <Icon name="plus" size={14} />
+              </button>
+            </div>
+            <div id="sidebar-categories" hidden={!categoriesExpanded}>
+              {categories.map((cat) => (
+                <NavItem
+                  key={cat.id}
+                  view={{ kind: "category", id: cat.id }}
+                  icon={categoryIcon(cat)}
+                  label={displayName(cat.name)}
+                  extra={<Count n={c.byCategory[cat.id] ?? 0} />}
+                  onContext={categoryMenu(cat.id)}
+                />
+              ))}
+            </div>
+          </>
+        )}
 
         {showQueues && <Section title={t("Queues")} onAdd={() => ui().openSheet({ kind: "scheduler", queueId: "new" })} addLabel={t("New queue")} />}
         {showQueues && queues.map((q) => (
@@ -196,7 +215,6 @@ export function Sidebar() {
         {!hidden.has("tools") && (
           <>
             <Section title={t("Tools")} />
-            <NavItem view={{ kind: "reup" }} icon="video" label={t("Reup Studio")} />
             <ToolItem icon="convert" label={t("Convert")} tab="convert" />
             <ToolItem icon="shrink" label={t("Make smaller")} tab="shrink" />
           </>

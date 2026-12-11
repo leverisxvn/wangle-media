@@ -61,11 +61,12 @@ interface Persisted {
   bottomHeight: number;
   /** The sidebar as a narrow icon rail (#239). */
   sidebarCollapsed: boolean;
+  categoriesExpanded: boolean;
   widths: Partial<Record<ColumnKey, number>>;
 }
 
 function load(): Persisted {
-  const fallback: Persisted = { bottomOpen: true, bottomTab: "connections", bottomHeight: 248, sidebarCollapsed: false, widths: {} };
+  const fallback: Persisted = { bottomOpen: true, bottomTab: "connections", bottomHeight: 248, sidebarCollapsed: false, categoriesExpanded: false, widths: {} };
   try {
     return { ...fallback, ...JSON.parse(localStorage.getItem(LS) ?? "{}") };
   } catch {
@@ -103,12 +104,20 @@ interface UiState extends Persisted {
   focusSearch: () => void;
   setBottom: (p: Partial<Pick<Persisted, "bottomOpen" | "bottomTab" | "bottomHeight">>) => void;
   setSidebarCollapsed: (v: boolean) => void;
+  setCategoriesExpanded: (v: boolean) => void;
   setWidths: (widths: Partial<Record<ColumnKey, number>>) => void;
   setDragOver: (v: boolean) => void;
   dismissToast: (id: number) => void;
 }
 
-const persisted = (s: UiState): Persisted => ({ bottomOpen: s.bottomOpen, bottomTab: s.bottomTab, bottomHeight: s.bottomHeight, sidebarCollapsed: s.sidebarCollapsed, widths: s.widths });
+const persisted = (s: UiState): Persisted => ({
+  bottomOpen: s.bottomOpen,
+  bottomTab: s.bottomTab,
+  bottomHeight: s.bottomHeight,
+  sidebarCollapsed: s.sidebarCollapsed,
+  categoriesExpanded: s.categoriesExpanded,
+  widths: s.widths,
+});
 
 export const useUi = create<UiState>((set, get) => ({
   ...load(),
@@ -134,6 +143,10 @@ export const useUi = create<UiState>((set, get) => ({
   },
   setSidebarCollapsed: (sidebarCollapsed) => {
     set({ sidebarCollapsed });
+    save(persisted(get()));
+  },
+  setCategoriesExpanded: (categoriesExpanded) => {
+    set({ categoriesExpanded });
     save(persisted(get()));
   },
   setWidths: (widths) => {
