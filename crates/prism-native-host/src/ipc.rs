@@ -24,7 +24,7 @@ const HEALTH_TIMEOUT: Duration = Duration::from_millis(1500);
 /// The same before a message: a busy app gets longer than while it is being launched.
 const PROOF_TIMEOUT: Duration = Duration::from_secs(5);
 /// Header of a health check that asks the app to prove it holds the token.
-const CHALLENGE_HEADER: &str = "X-Wangle.AI Media-Challenge";
+const CHALLENGE_HEADER: &str = "X-Wangle-Media-Challenge";
 
 /// Contents of `ipc.json` (written by the app).
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]

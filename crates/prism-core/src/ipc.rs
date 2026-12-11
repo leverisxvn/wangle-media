@@ -8,7 +8,7 @@
 //!
 //! Before it sends anything, the host makes sure the server on that port is this app and not
 //! another program that took the port after Wangle.AI Media quit without removing `ipc.json`
-//! (GHSA-p4jr-mgjh-7vfr): `GET /v1/health` with an `X-Wangle.AI Media-Challenge` header is answered with
+//! (GHSA-p4jr-mgjh-7vfr): `GET /v1/health` with an `X-Wangle-Media-Challenge` header is answered with
 //! a `proof`, an HMAC of the challenge under the token, which only a holder of the token can
 //! compute. `challenge: true` in `ipc.json` tells the host to ask; without it (an older app)
 //! the host goes on as before.
@@ -44,13 +44,13 @@ pub struct IpcInfo {
     pub token: String,
     pub pid: u32,
     pub version: String,
-    /// `/v1/health` answers an `X-Wangle.AI Media-Challenge` with a `proof` (see the module docs).
+    /// `/v1/health` answers an `X-Wangle-Media-Challenge` with a `proof` (see the module docs).
     #[serde(default)]
     pub challenge: bool,
 }
 
 /// Header of a health check that asks the app to prove it holds the token.
-pub const CHALLENGE_HEADER: &str = "x-prism-challenge";
+pub const CHALLENGE_HEADER: &str = "x-wangle-media-challenge";
 
 /// Longest challenge answered (the host sends 64 hex digits).
 const MAX_CHALLENGE: usize = 128;
