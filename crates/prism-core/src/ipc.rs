@@ -363,7 +363,7 @@ mod tests {
         assert_eq!(plain, serde_json::json!({"ok": true, "app": "wangle-media"}));
         let challenge = "a".repeat(64);
         let proven = get(Some(&challenge)).await;
-        assert_eq!(proven["app"], "prism");
+        assert_eq!(proven["app"], "wangle-media");
         assert_eq!(
             proven["proof"].as_str().unwrap(),
             health_proof(&info.token, &challenge)

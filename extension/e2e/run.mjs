@@ -23,7 +23,7 @@ const repo = resolve(here, '..', '..');
 const EXPECTED_ID = 'mmcdeiglkbfbicdjboocmhehodogilfl';
 const hostExe =
   process.env.PRISM_HOST_EXE ??
-  [join(repo, 'target', 'release', 'prism-native-host.exe'), join(repo, 'target', 'release', 'prism-native-host'), join(repo, 'target', 'debug', 'prism-native-host.exe'), join(repo, 'target', 'debug', 'prism-native-host')].find(existsSync);
+  [join(repo, 'target', 'release', 'wangle-media-host.exe'), join(repo, 'target', 'release', 'wangle-media-host'), join(repo, 'target', 'debug', 'wangle-media-host.exe'), join(repo, 'target', 'debug', 'wangle-media-host')].find(existsSync);
 const headed = process.env.PRISM_E2E_HEADED === '1';
 // Optional: a specific Chromium/Chrome-for-Testing executable (branded Chrome/Edge can't side-load extensions).
 const chromePath = process.env.PRISM_E2E_CHROME_PATH;
@@ -65,7 +65,7 @@ async function until(fn, timeoutMs = 5000, what = 'condition') {
 }
 
 // ---- registry backup/restore (Windows) -----------------------------------------
-const REG_KEYS = { chromium: 'HKCU\\Software\\Chromium\\NativeMessagingHosts\\dev.prism.host', chrome: 'HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\dev.prism.host' };
+const REG_KEYS = { chromium: 'HKCU\\Software\\Chromium\\NativeMessagingHosts\\ai.wangle.media.host', chrome: 'HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\ai.wangle.media.host' };
 function regRead(key) {
   try {
     const out = execFileSync('reg', ['query', key, '/ve'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
@@ -119,7 +119,7 @@ try {
   }
   const reg = execFileSync(hostExe, ['register', '--browsers', browsers, '--manifest-dir', nmDir, '--extension-id-chrome', EXPECTED_ID], {
     encoding: 'utf8',
-    env: { ...process.env, PRISM_DATA_DIR: dataDir },
+    env: { ...process.env, WANGLE_MEDIA_DATA_DIR: dataDir },
   });
   const regStatus = JSON.parse(reg);
   assert.ok(regStatus.every((s) => s.registered && s.pointsToThisHost), `registration failed: ${reg}`);
@@ -132,7 +132,7 @@ try {
     acceptDownloads: true,
     downloadsPath: dlDir,
     args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`],
-    env: { ...process.env, PRISM_DATA_DIR: dataDir, PRISM_APP_PATH: join(tmp, 'no-app.exe'), PRISM_HOST_DEBUG: '1' },
+    env: { ...process.env, WANGLE_MEDIA_DATA_DIR: dataDir, WANGLE_MEDIA_APP_PATH: join(tmp, 'no-app.exe'), WANGLE_MEDIA_HOST_DEBUG: '1' },
     viewport: { width: 1280, height: 900 },
   });
   const sw = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker', { timeout: 10000 }));
@@ -749,7 +749,7 @@ try {
   await mock?.close().catch(() => {});
   await site?.close().catch(() => {});
   try {
-    execFileSync(hostExe, ['unregister', '--browsers', browsers, '--manifest-dir', nmDir], { stdio: 'ignore', env: { ...process.env, PRISM_DATA_DIR: dataDir } });
+    execFileSync(hostExe, ['unregister', '--browsers', browsers, '--manifest-dir', nmDir], { stdio: 'ignore', env: { ...process.env, WANGLE_MEDIA_DATA_DIR: dataDir } });
   } catch {
     /* ignore */
   }

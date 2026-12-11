@@ -692,7 +692,7 @@ function demoStatistics() {
   const split = (shares: [string, number][]) => shares.map(([key, share]) => ({ key, files: Math.max(1, Math.round(files * share)), bytes: Math.round(bytes * share) }));
   return {
     days,
-    hosts: split([["huggingface.co", 0.34], ["YouTube", 0.21], ["releases.ubuntu.com", 0.16], ["BitTorrent", 0.11], ["github.com", 0.08], ["store.steampowered.com", 0.05], ["archive.org", 0.03], ["vimeo.com", 0.02]]),
+    hosts: split([["media.example", 0.34], ["YouTube", 0.21], ["releases.ubuntu.com", 0.16], ["BitTorrent", 0.11], ["github.com", 0.08], ["store.steampowered.com", 0.05], ["archive.org", 0.03], ["vimeo.com", 0.02]]),
     categories: split([["programs", 0.38], ["video", 0.33], ["compressed", 0.17], ["music", 0.07], ["documents", 0.03], ["images", 0.02]]),
     total: { key: "", files, bytes },
   };

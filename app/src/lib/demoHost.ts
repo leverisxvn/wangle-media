@@ -1,4 +1,4 @@
-// The website's live demo (prismdl.site/demo/): the main window and every dialog run in their own
+// The website's live demo: the main window and every dialog run in their own
 // frame on one page, and all of them use the main frame's demo backend, so a download added in
 // the Add URL frame shows up in the main window's list. Never active inside Tauri.
 

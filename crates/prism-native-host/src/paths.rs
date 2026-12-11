@@ -6,7 +6,7 @@
 //! |---|---|
 //! | Windows | `%APPDATA%\Wangle.AI Media` (e.g. `C:\Users\me\AppData\Roaming\Wangle.AI Media`) |
 //! | macOS | `~/Library/Application Support/Wangle.AI Media` |
-//! | Linux / other Unix | `$XDG_DATA_HOME/prism` if `XDG_DATA_HOME` is set and absolute, else `~/.local/share/prism` |
+//! | Linux / other Unix | `$XDG_DATA_HOME/prism` if `XDG_DATA_HOME` is set and absolute, else `~/.local/share/wangle-media` |
 //!
 //! The env var `WANGLE_MEDIA_DATA_DIR` overrides all of the above (used by tests and
 //! dev setups; the app core must honour it too). Next, a `portable.txt` next to the
@@ -170,7 +170,7 @@ pub fn resolve_app_executable(
 /// Where the app executable is: `WANGLE_MEDIA_APP_PATH` → `<data dir>/app-path` →
 /// next to `host_exe` (see [`resolve_app_executable`]).
 ///
-/// On macOS the host lives in `Wangle.AI Media.app/Contents/MacOS/` next to `prism`, so
+/// On macOS the host lives in `Wangle.AI Media.app/Contents/MacOS/` next to `wangle-media`, so
 /// the same "sibling file" rule applies on every OS. On Linux AppImage installs
 /// the app copies the host to `<data dir>/bin/` and writes `app-path`.
 pub fn app_executable(host_exe: &Path) -> PathBuf {
@@ -253,12 +253,12 @@ mod tests {
     #[test]
     fn linux_xdg_and_default() {
         let d = resolve_data_dir("linux", None, None, os("/home/u"), os("/data"));
-        assert_eq!(d, Some(PathBuf::from("/data/prism")));
+        assert_eq!(d, Some(PathBuf::from("/data/wangle-media")));
         // relative XDG_DATA_HOME is ignored per spec
         let d = resolve_data_dir("linux", None, None, os("/home/u"), os("rel"));
-        assert_eq!(d, Some(PathBuf::from("/home/u/.local/share/prism")));
+        assert_eq!(d, Some(PathBuf::from("/home/u/.local/share/wangle-media")));
         let d = resolve_data_dir("linux", os(""), None, os("/home/u"), None);
-        assert_eq!(d, Some(PathBuf::from("/home/u/.local/share/prism")));
+        assert_eq!(d, Some(PathBuf::from("/home/u/.local/share/wangle-media")));
     }
 
     #[test]

@@ -1,7 +1,7 @@
 // End-to-end against the REAL app: Chromium + unpacked extension + real prism-native-host
 // + a running Prism (release build started with WebView2 remote debugging).
 //
-// 1. Start Prism with remote debugging:  node scripts/app-cdp.mjs launch <prism.exe> <dataDir> 9333
+// 1. Start Prism with remote debugging:  node scripts/app-cdp.mjs launch <wangle-media.exe> <dataDir> 9333
 // 2. Start the test server:              target/release/prism-testserver --port 18765
 // 3. PRISM_APP_DATA=<dataDir> [PRISM_E2E_CHROME_PATH=...] node extension/e2e/real-app.mjs
 //
@@ -21,12 +21,12 @@ import { chromium } from 'playwright';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '..', '..');
 const extDir = resolve(here, '..', 'build', 'chromium');
-const hostExe = join(repo, 'target', 'release', 'prism-native-host.exe');
+const hostExe = join(repo, 'target', 'release', 'wangle-media-host.exe');
 const dataDir = process.env.PRISM_APP_DATA;
 const appPort = Number(process.env.PRISM_APP_CDP ?? 9333);
 const testServer = process.env.PRISM_TESTSERVER ?? 'http://127.0.0.1:18765';
 const chromePath = process.env.PRISM_E2E_CHROME_PATH;
-const REG = 'HKCU\\Software\\Chromium\\NativeMessagingHosts\\dev.prism.host';
+const REG = 'HKCU\\Software\\Chromium\\NativeMessagingHosts\\ai.wangle.media.host';
 assert.ok(dataDir, 'set PRISM_APP_DATA to the running app data dir');
 assert.ok(existsSync(hostExe), 'build the release host first');
 
@@ -70,13 +70,13 @@ const invoke = (cmd, args) => main.evaluate(([c, a]) => window.__TAURI_INTERNALS
 
 let context;
 try {
-  execFileSync(hostExe, ['register', '--browsers', 'chromium', '--manifest-dir', join(tmp, 'nm')], { env: { ...process.env, PRISM_DATA_DIR: dataDir } });
+  execFileSync(hostExe, ['register', '--browsers', 'chromium', '--manifest-dir', join(tmp, 'nm')], { env: { ...process.env, WANGLE_MEDIA_DATA_DIR: dataDir } });
   const before = (await invoke('integration_status')).lastSeen ?? 0;
   context = await chromium.launchPersistentContext(join(tmp, 'profile'), {
     ...(chromePath ? { executablePath: chromePath } : { channel: 'chromium' }),
     headless: true,
     args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`],
-    env: { ...process.env, PRISM_DATA_DIR: dataDir },
+    env: { ...process.env, WANGLE_MEDIA_DATA_DIR: dataDir },
   });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);

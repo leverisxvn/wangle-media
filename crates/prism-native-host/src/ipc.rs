@@ -527,8 +527,8 @@ mod tests {
         let client = AppClient::new(None, PathBuf::from("wangle-media.exe"));
         // A program that took the port answers like the app, but can't make the proof.
         for fake in [
-            r#"{"ok":true,"app":"prism"}"#,
-            r#"{"ok":true,"app":"prism","proof":"00"}"#,
+            r#"{"ok":true,"app":"wangle-media"}"#,
+            r#"{"ok":true,"app":"wangle-media","proof":"00"}"#,
         ] {
             let l = TcpListener::bind("127.0.0.1:0").unwrap();
             let port = l.local_addr().unwrap().port();
@@ -544,7 +544,7 @@ mod tests {
         let port = l.local_addr().unwrap().port();
         let seen = serve_once(l, |c| {
             let proof = health_proof("secret-token", &c.unwrap());
-            format!(r#"{{"ok":true,"app":"prism","proof":"{proof}"}}"#)
+            format!(r#"{{"ok":true,"app":"wangle-media","proof":"{proof}"}}"#)
         });
         assert!(client.healthy(&info(port, true), HEALTH_TIMEOUT));
         assert!(
