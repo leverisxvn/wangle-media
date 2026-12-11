@@ -81,6 +81,7 @@ export function StartupSplash({ ready, reduceMotion }: { ready: boolean; reduceM
       const opacity = String(1 - clamp((elapsed - 900) / 220));
       arrow.style.opacity = opacity;
       cover.style.opacity = opacity;
+      windowLayer.style.setProperty("--reveal-blur", `${8 * (1 - clamp(elapsed / 970)) ** 2}px`);
       if (elapsed < 1120) frame = requestAnimationFrame(paint);
       else setState("done");
     };
@@ -97,6 +98,7 @@ export function StartupSplash({ ready, reduceMotion }: { ready: boolean; reduceM
           <path ref={track} d="M0 0H1V1H0Z" clipRule="evenodd" />
         </clipPath>
       </svg>
+      {opening && <div className="startup-splash__blur" />}
       <div ref={surface} className="startup-splash__surface" style={opening ? { clipPath: `url(#${clipId})` } : undefined}>
         <div className="startup-splash__horizon" />
       </div>

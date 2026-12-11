@@ -50,12 +50,19 @@
   isolation: isolate;
 }
 .startup-splash__mask { position: absolute; }
+.startup-splash__blur {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  backdrop-filter: blur(var(--reveal-blur, 8px));
+}
 .startup-splash__surface {
   position: absolute;
   inset: 0;
   z-index: -1;
   background: #0d1019;
 }
+.startup-splash[data-opening="true"] .startup-splash__surface { background: rgb(13 16 25 / .89); }
 .startup-splash__horizon {
   position: absolute;
   inset: 0;

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { handleDrop } from "../lib/drop";
 import { win } from "../lib/win";
 import { Icon } from "../design/icons";
@@ -15,7 +15,6 @@ import { Dialogs } from "./dialogs/Dialogs";
 import { DownloadTable } from "./DownloadTable";
 import { Onboarding } from "./Onboarding";
 import { PostActionBanner } from "./PostActionBanner";
-import { ReupWorkspace } from "./ReupWorkspace";
 import { Sheets } from "./Sheets";
 import { Sidebar } from "./Sidebar";
 import { StatusBar } from "./StatusBar";
@@ -23,6 +22,8 @@ import { TitleRow } from "./TitleRow";
 import { Toolbar } from "./Toolbar";
 import { listIds } from "./useListing";
 import { IS_MAC, shortcutKey } from "../lib/platform";
+
+const ReupWorkspace = lazy(() => import("./ReupWorkspace").then(({ ReupWorkspace }) => ({ default: ReupWorkspace })));
 
 const isTyping = (target: EventTarget | null) => {
   const el = target as HTMLElement | null;
@@ -98,7 +99,9 @@ export function MainWindow() {
       {!compact && <Sidebar />}
       <main className={`sheet${viewKind === "reup" ? " sheet--reup" : ""}`} style={{ ["--bottom-h" as string]: detailsOpen ? `${bottomHeight}px` : "0px" }}>
         {viewKind === "reup" ? (
-          <ReupWorkspace />
+          <Suspense fallback={<p className="field__hint" role="status">{t("Reading the file…")}</p>}>
+            <ReupWorkspace />
+          </Suspense>
         ) : (
           <>
             <Toolbar />
