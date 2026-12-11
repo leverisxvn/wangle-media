@@ -1,5 +1,5 @@
 //! #43: a yt-dlp from a Linux distribution's packages, older than `--js-runtimes`, stopped every
-//! download with "no such option: --js-runtimes". Wangle.AI Media checks the version of a yt-dlp that isn't
+//! download with "no such option: --js-runtimes". Wange Studio checks the version of a yt-dlp that isn't
 //! its own, leaves the option out for an old one, and installs its own yt-dlp in its place (see
 //! `VideoService::needs_tools`).
 #![cfg(unix)]
@@ -87,7 +87,7 @@ fn ffmpeg(dir: &Path, name: &str, works: bool) {
 
 #[tokio::test]
 async fn system_tools_that_cant_do_the_job_get_prisms_own_installed() {
-    // The tools come from PATH (a distribution's packages, /usr/local/bin); Wangle.AI Media has none yet.
+    // The tools come from PATH (a distribution's packages, /usr/local/bin); Wange Studio has none yet.
     let dir = tempfile::tempdir().unwrap();
     let bin = |name: &str, ytdlp: &str, ffmpeg_works: bool| {
         let b = dir.path().join(name);

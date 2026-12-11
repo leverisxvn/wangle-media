@@ -1,9 +1,7 @@
-/** Inline icons for the Wangle.AI Media browser extension. */
+import brandIcon from "../../static/icons/icon-48.png";
+
 export function prismMark(size = 18): string {
-  return `<svg class="prism-mark" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-<path d="M9 20 18 43 30 26 41 43 51 18" stroke="#dcd2ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M48 48 L58 54 L48 60Z" fill="#67e4ed"/>
-</svg>`;
+  return `<img class="prism-mark" src="${brandIcon}" width="${size}" height="${size}" alt="" draggable="false">`;
 }
 
 const s = (body: string, size = 16) =>

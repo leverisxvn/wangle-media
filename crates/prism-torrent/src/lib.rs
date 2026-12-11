@@ -1,6 +1,6 @@
-//! BitTorrent and magnet-link downloads for Wangle.AI Media, built on `librqbit`.
+//! BitTorrent and magnet-link downloads for Wange Studio, built on `librqbit`.
 //!
-//! The session persists its state (with fast-resume) in a folder owned by Wangle.AI Media, so
+//! The session persists its state (with fast-resume) in a folder owned by Wange Studio, so
 //! torrents survive restarts without re-hashing. Torrents are addressed by their
 //! info-hash (hex), which the app core stores with the download item.
 
@@ -16,13 +16,13 @@ use librqbit::{ListenerMode, ListenerOptions};
 use std::str::FromStr;
 use std::time::{Duration, Instant};
 
-/// How long a peer may say nothing before Wangle.AI Media hangs up. A seeder keeps most of its peers
+/// How long a peer may say nothing before Wange Studio hangs up. A seeder keeps most of its peers
 /// choked and sends them only a keep-alive every two minutes (BEP 3); librqbit's 10 s default
 /// dropped every one of them, and called it again only after 10 s, then a minute, then six,
 /// so a torrent with few peers stopped after a minute or two until it was paused and resumed.
 const PEER_SILENCE: Duration = Duration::from_secs(150);
 
-/// The port Wangle.AI Media listens on for peers when it is free (librqbit's own default).
+/// The port Wange Studio listens on for peers when it is free (librqbit's own default).
 const LISTEN_PORT: u16 = 4240;
 
 /// uTP (over UDP) next to TCP: many peers prefer it, and some speak nothing else; librqbit calls
@@ -204,7 +204,7 @@ impl TorrentEngine {
             persistence: Some(SessionPersistenceConfig::Json {
                 folder: Some(state_dir.to_path_buf()),
             }),
-            client_name_and_version: Some(format!("Wangle.AI Media/{}", env!("CARGO_PKG_VERSION"))),
+            client_name_and_version: Some(format!("Wange Studio/{}", env!("CARGO_PKG_VERSION"))),
             ..Default::default()
         };
         let listener = |port| ListenerOptions {
@@ -216,7 +216,7 @@ impl TorrentEngine {
         Self::listening(default_output, opts, listener).await
     }
 
-    /// A session that peers can call: without it, Wangle.AI Media reaches only the peers that accept
+    /// A session that peers can call: without it, Wange Studio reaches only the peers that accept
     /// calls themselves, and the port it gives the trackers leads nowhere. It listens on
     /// [`LISTEN_PORT`], else on a port the system picks (another program has it), else not
     /// at all, rather than not starting.
@@ -639,9 +639,9 @@ fn prepare_saved(state_dir: &Path, keep: &dyn Fn(&str) -> bool) {
     for (id, _) in &gone {
         torrents.remove(id);
     }
-    // Saved as running when Wangle.AI Media stopped without pausing them (killed, or closed by an
+    // Saved as running when Wange Studio stopped without pausing them (killed, or closed by an
     // installer), the session would start them itself: they downloaded unseen while their rows
-    // said paused, and resuming one failed with "torrent is already live". Wangle.AI Media decides what
+    // said paused, and resuming one failed with "torrent is already live". Wange Studio decides what
     // runs: a download's job resumes its own torrent. (Pausing them once loaded doesn't hold:
     // librqbit drops a pause asked for while it checks the data.)
     let mut paused = 0;
@@ -683,7 +683,7 @@ pub fn content_path(output_folder: &Path, meta: &TorrentMeta) -> PathBuf {
     match meta.files.as_slice() {
         // The file's name as the session writes it (a `:` is fine on Linux and macOS). A name
         // that would leave the folder (a drive on Windows, a root, `..`) is never used as is:
-        // Wangle.AI Media deletes this path when the download is deleted with its files.
+        // Wange Studio deletes this path when the download is deleted with its files.
         [single] if stays_inside(&single.path) => output_folder.join(&single.path),
         [single] => output_folder.join(folder_name(&single.path)),
         _ => output_folder.join(folder_name(&meta.name)),

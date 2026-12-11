@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Wangle.AI Media application core: download manager, storage, queues, scheduler, browser IPC, video and site grabber."
+description = "Wange Studio application core: download manager, storage, queues, scheduler, browser IPC, video and site grabber."
 
 [dependencies]
 prism-engine = { workspace = true }

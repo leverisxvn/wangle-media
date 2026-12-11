@@ -1,6 +1,6 @@
 //! # prism-engine
 //!
-//! The download engine of Wangle.AI Media: dynamic multi-connection HTTP(S) and FTP(S) downloads with
+//! The download engine of Wange Studio: dynamic multi-connection HTTP(S) and FTP(S) downloads with
 //! IDM-style work stealing, crash-safe resume, live speed limiting, mirrors, authentication,
 //! proxies, checksums, plus HLS and DASH stream downloads.
 //!

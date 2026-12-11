@@ -136,7 +136,7 @@ fn is_secure(scheme: &str) -> bool {
 /// Whether the cookies given for `owner` may go with a request to `target`: the same site, and
 /// not from an encrypted connection down to a plain one, where anyone on the way could read them.
 /// This is how a browser treats a site-wide cookie; a host-only one it keeps to its host, which
-/// Wangle.AI Media can't tell from a `Cookie` header.
+/// Wange Studio can't tell from a `Cookie` header.
 pub(crate) fn cookies_may_go(owner: &str, target: &str) -> bool {
     let secure = |u: &str| Url::parse(u).is_ok_and(|u| is_secure(u.scheme()));
     same_site(owner, target) && (secure(target) || !secure(owner))

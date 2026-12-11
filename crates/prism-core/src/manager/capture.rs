@@ -176,7 +176,7 @@ fn new_id() -> String {
     uuid::Uuid::new_v4().simple().to_string()
 }
 
-/// Largest `.torrent` file Wangle.AI Media reads from a link (big torrents list a lot of pieces).
+/// Largest `.torrent` file Wange Studio reads from a link (big torrents list a lot of pieces).
 const MAX_TORRENT_FILE: usize = 16 << 20;
 
 /// A magnet link, or an http(s) link to a `.torrent` file.
@@ -283,7 +283,7 @@ pub(crate) fn direct_stream_name(title: &str, url: &str, mime: Option<&str>) -> 
     name_stem(title).map(|stem| format!("{stem}.{}", media_ext(url, mime)))
 }
 
-/// Whether the server named the file (Content-Disposition), not Wangle.AI Media from its address.
+/// Whether the server named the file (Content-Disposition), not Wange Studio from its address.
 fn server_named(probe: &jobs::ProbeResult, url: &str) -> bool {
     let from_address = |u: &str| {
         prism_engine::Url::parse(u)
@@ -877,7 +877,7 @@ impl Core {
                     Some(n) => categories::classify(&categories, n),
                     None => e.category.clone(),
                 };
-                // A name Wangle.AI Media only guessed from the address gives way to the server's, as for a
+                // A name Wange Studio only guessed from the address gives way to the server's, as for a
                 // single link (#264: short links name the file only in their answer).
                 let file_name = match typed {
                     Some(n) => Some(n),
@@ -1429,7 +1429,7 @@ impl Core {
 
     // ----- browser messages --------------------------------------------------------------------
 
-    /// Tries a browser download's link before Wangle.AI Media takes it over (`None`: not tried, or no
+    /// Tries a browser download's link before Wange Studio takes it over (`None`: not tried, or no
     /// answer within [`TRY_LINK_TIME`], so the extension's hand-off still answers in time).
     async fn try_link(
         &self,
@@ -1524,7 +1524,7 @@ impl Core {
                 .map(String::from)
         };
         let fail = |code: &str, message: String| serde_json::json!({"ok": false, "error": {"code": code, "message": message}});
-        let app = serde_json::json!({"name": "Wangle.AI Media", "version": crate::APP_VERSION});
+        let app = serde_json::json!({"name": "Wange Studio", "version": crate::APP_VERSION});
         match ty {
             "hello" => {
                 if let Some(v) = s("version") {
@@ -1588,7 +1588,7 @@ impl Core {
                 };
                 let settings = self.settings();
                 // Sites behind a bot check (Cloudflare's "Just a moment...", e.g. softpedia.com)
-                // answer Wangle.AI Media with a page only the browser gets past. Try the link first, briefly
+                // answer Wange Studio with a page only the browser gets past. Try the link first, briefly
                 // so the browser's download isn't held up, and leave such downloads to the browser.
                 let probed = self.try_link(&n, &settings).await;
                 if let Some(Err(f)) = &probed
@@ -1696,7 +1696,7 @@ impl Core {
                 if self.excluded_site(&[Some(&page_url)]) {
                     return fail(
                         "excluded_site",
-                        "Wangle.AI Media is set to leave this site alone".into(),
+                        "Wange Studio is set to leave this site alone".into(),
                     );
                 }
                 // The extension sends the page's cookies + User-Agent: pass them on to the
@@ -1745,7 +1745,7 @@ impl Core {
                 if self.excluded_site(&[Some(&url), page.as_deref(), referer.as_deref()]) {
                     return fail(
                         "excluded_site",
-                        "Wangle.AI Media is set to leave this site alone".into(),
+                        "Wange Studio is set to leave this site alone".into(),
                     );
                 }
                 let locks = [Some(url.as_str()), page.as_deref(), referer.as_deref()]
@@ -1972,7 +1972,7 @@ impl Core {
 /// Sites where the in-page button asks the app for formats (yt-dlp) instead of only
 /// offering sniffed streams. The extension uses this list once connected (`capture_rules`), and
 /// ships the same one as its default (`DEFAULT_VIDEO_SITES`, kept equal by a test there).
-/// How long a browser download's link is tried before Wangle.AI Media takes it over: well inside the
+/// How long a browser download's link is tried before Wange Studio takes it over: well inside the
 /// extension's hand-off timeout (5 s), after which it would keep the download in the browser.
 const TRY_LINK_TIME: std::time::Duration = std::time::Duration::from_millis(2500);
 
@@ -2040,7 +2040,7 @@ pub(crate) fn not_a_single_video(url: &str) -> Option<&'static str> {
         // Also what a post without its own id gets (LinkedIn's newer pages name a post only in
         // its text block, so a post without text has none).
         return Some(
-            "Wangle.AI Media can't tell which LinkedIn post this video belongs to here. Open the post itself (··· › Copy link to post) and try there.",
+            "Wange Studio can't tell which LinkedIn post this video belongs to here. Open the post itself (··· › Copy link to post) and try there.",
         );
     }
     if site("instagram.com")
@@ -2076,7 +2076,7 @@ pub(crate) fn readable_probe_error(raw: &str) -> String {
         return "The site wants you to sign in to show this video. Sign in in your browser and try again.".into();
     }
     if m.contains("unsupported url") {
-        return "This page doesn't show a single video Wangle.AI Media can read. Point at the video in a post, or open the video's own page.".into();
+        return "This page doesn't show a single video Wange Studio can read. Point at the video in a post, or open the video's own page.".into();
     }
     let gone = [
         "private",
@@ -2091,7 +2091,7 @@ pub(crate) fn readable_probe_error(raw: &str) -> String {
         return "This video is private or not available.".into();
     }
     if m.contains("unable to extract") || m.contains("unable to download") {
-        return "Wangle.AI Media couldn't find the video on this page (the site may have changed; Wangle.AI Media updates its video tool by itself).".into();
+        return "Wange Studio couldn't find the video on this page (the site may have changed; Wange Studio updates its video tool by itself).".into();
     }
     let first = raw
         .split(['\n', ';'])
@@ -2103,7 +2103,7 @@ pub(crate) fn readable_probe_error(raw: &str) -> String {
         .trim()
         .trim_end_matches([',', '.', ' ']);
     let short: String = first.chars().take(160).collect();
-    format!("Wangle.AI Media couldn't read this page: {short}.")
+    format!("Wange Studio couldn't read this page: {short}.")
 }
 
 /// `a` is an older version than `b` (dotted numbers; anything unparsable compares as 0).
@@ -2123,7 +2123,7 @@ pub(crate) fn version_older(a: &str, b: &str) -> bool {
 }
 
 /// Sites that lock an account when its session shows up from another program at the same
-/// moment (GHSA-45cq: Instagram and JioHotstar locked a user's accounts after Wangle.AI Media's probes).
+/// moment (GHSA-45cq: Instagram and JioHotstar locked a user's accounts after Wange Studio's probes).
 /// The video button reads a page's qualities as soon as the pointer rests on a video, before any
 /// click; those probes reach these sites without the browser's cookies. A download the user
 /// starts still brings the session, as before.
@@ -2539,13 +2539,13 @@ mod probe_message_tests {
         let extract = "yt-dlp failed (exit code 1): [instagram:user] explore: Unable to extract data; please report this issue on https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using yt-dlp -U";
         let r = readable_probe_error(extract);
         assert!(
-            r.starts_with("Wangle.AI Media couldn't find the video") && !r.contains("report"),
+            r.starts_with("Wange Studio couldn't find the video") && !r.contains("report"),
             "{r}"
         );
         let other = "yt-dlp failed (exit code 1): HTTP Error 500: Internal Server Error; please report this issue on https://github.com/yt-dlp/yt-dlp";
         assert_eq!(
             readable_probe_error(other),
-            "Wangle.AI Media couldn't read this page: yt-dlp failed (exit code 1): HTTP Error 500: Internal Server Error."
+            "Wange Studio couldn't read this page: yt-dlp failed (exit code 1): HTTP Error 500: Internal Server Error."
         );
         let gone =
             "yt-dlp failed (exit code 1): [youtube] abc: Video unavailable. This video is private";
@@ -2555,9 +2555,9 @@ mod probe_message_tests {
         );
         let busy = "yt-dlp failed (exit code 1): HTTP Error 503: Service Unavailable";
         assert!(
-            readable_probe_error(busy).starts_with("Wangle.AI Media couldn't read this page: ")
+            readable_probe_error(busy).starts_with("Wange Studio couldn't read this page: ")
         );
-        let cookies = "yt-dlp failed (exit code 1): Could not copy Chrome cookie database\n\nTip: Wangle.AI Media couldn't read the cookies of the browser chosen under Settings";
+        let cookies = "yt-dlp failed (exit code 1): Could not copy Chrome cookie database\n\nTip: Wange Studio couldn't read the cookies of the browser chosen under Settings";
         assert!(readable_probe_error(cookies).contains("couldn't read the cookies"));
     }
 

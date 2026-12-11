@@ -6,15 +6,15 @@ $root = Split-Path -Parent $PSScriptRoot
 $release = Join-Path $root "target\$Target\release"
 if (-not (Test-Path (Join-Path $release "wangle-media.exe"))) { $release = Join-Path $root "target\release" }
 $version = (Get-Content (Join-Path $root "app\src-tauri\tauri.conf.json") | ConvertFrom-Json).version
-$stage = Join-Path $root "packaging\out\Wangle.AI Media-$version-portable"
-$zip = Join-Path $root "packaging\out\Wangle.AI Media-$version-windows-x64-portable.zip"
+$stage = Join-Path $root "packaging\out\Wange Studio-$version-portable"
+$zip = Join-Path $root "packaging\out\Wange Studio-$version-windows-x64-portable.zip"
 
 Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $stage | Out-Null
 Copy-Item (Join-Path $release "wangle-media.exe") $stage
 Copy-Item (Join-Path $root "app\src-tauri\binaries\wangle-media-host-$Target.exe") (Join-Path $stage "wangle-media-host.exe")
 # portable.txt switches the data directory to .\data next to wangle-media.exe
-Set-Content -Path (Join-Path $stage "portable.txt") -Value "Wangle.AI Media portable mode: settings and history are stored in the data folder next to wangle-media.exe." -Encoding utf8
+Set-Content -Path (Join-Path $stage "portable.txt") -Value "Wange Studio portable mode: settings and history are stored in the data folder next to wangle-media.exe." -Encoding utf8
 $ext = Join-Path $root "extension\build"
 if (Test-Path $ext) {
   New-Item -ItemType Directory -Force (Join-Path $stage "extension") | Out-Null

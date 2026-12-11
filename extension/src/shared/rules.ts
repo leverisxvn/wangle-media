@@ -89,9 +89,9 @@ export function isExcluded(urls: Array<string | undefined>, patterns: string[]):
 }
 
 /**
- * Sites that lock the account when its session is used by another client (yt-dlp, Wangle.AI Media's own
+ * Sites that lock the account when its session is used by another client (yt-dlp, Wange Studio's own
  * downloader) at the same moment as in the browser: Instagram and JioHotstar did, for "suspicious
- * activity". Wangle.AI Media never sends their cookies and never reads their pages or manifests ahead of a
+ * activity". Wange Studio never sends their cookies and never reads their pages or manifests ahead of a
  * download (yt-dlp, `probeStream`); a stream the page itself loaded can still be downloaded.
  */
 export const ACCOUNT_LOCK_SITES = [

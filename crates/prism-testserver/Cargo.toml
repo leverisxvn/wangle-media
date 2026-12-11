@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Configurable local HTTP/1.1 (and minimal FTP) test server for the Wangle.AI Media download engine (throttling, faults, auth, redirects, HLS/DASH fixtures)."
+description = "Configurable local HTTP/1.1 (and minimal FTP) test server for the Wange Studio download engine (throttling, faults, auth, redirects, HLS/DASH fixtures)."
 
 [lib]
 path = "src/lib.rs"

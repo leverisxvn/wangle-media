@@ -1,4 +1,4 @@
-//! Wangle.AI Media desktop shell (Tauri 2).
+//! Wange Studio desktop shell (Tauri 2).
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -25,7 +25,7 @@ pub(crate) static QUITTING: AtomicBool = AtomicBool::new(false);
 pub(crate) static STARTED_IN_BACKGROUND: AtomicBool = AtomicBool::new(false);
 
 fn main() {
-    // Linux: WebKitGTK picks its renderer itself (#36, #41, #44). Wangle.AI Media 1.1.8–1.2.2 forced the
+    // Linux: WebKitGTK picks its renderer itself (#36, #41, #44). Wange Studio 1.1.8–1.2.2 forced the
     // previous one (WEBKIT_DISABLE_DMABUF_RENDERER=1) for less memory, which left windows empty,
     // half drawn or no longer redrawn on KDE Plasma (Intel), Hyprland (AMD) and XWayland. A
     // WEBKIT_DISABLE_DMABUF_RENDERER set by the user still applies, as for any WebKitGTK app.
@@ -40,9 +40,9 @@ fn main() {
     let _log_guard = init_logging();
     match prism_core::platform::desktop_session() {
         Some(session) => {
-            tracing::info!(%session, "Wangle.AI Media {} starting", prism_core::APP_VERSION)
+            tracing::info!(%session, "Wange Studio {} starting", prism_core::APP_VERSION)
         }
-        None => tracing::info!("Wangle.AI Media {} starting", prism_core::APP_VERSION),
+        None => tracing::info!("Wange Studio {} starting", prism_core::APP_VERSION),
     }
     // Release builds have no console: make sure a panic always reaches the log file.
     let default_hook = std::panic::take_hook();
@@ -74,7 +74,7 @@ fn main() {
         .plugin({
             use tauri_plugin_window_state::StateFlags;
             // Position, size and maximized only: restoring "visible" would show the main window
-            // at login or with Start minimized whenever it was open when Wangle.AI Media last quit, and
+            // at login or with Start minimized whenever it was open when Wange Studio last quit, and
             // "decorated" would put back a frame an older version saved (#79).
             let mut state = tauri_plugin_window_state::Builder::default()
                 .with_state_flags(StateFlags::all() - StateFlags::VISIBLE - StateFlags::DECORATIONS)
@@ -93,7 +93,7 @@ fn main() {
         .setup(move |app| {
             let handle = app.handle().clone();
             let core = tauri::async_runtime::block_on(Core::start(CoreOptions::default()))
-                .map_err(|e| format!("Wangle.AI Media failed to start: {e:#}"))?;
+                .map_err(|e| format!("Wange Studio failed to start: {e:#}"))?;
             app.manage(core.clone());
             tray::create(&handle)?;
             #[cfg(target_os = "macos")]
@@ -124,7 +124,7 @@ fn main() {
                 apply_window_material(&main, &settings);
                 windows::apply_zoom(&handle, settings.appearance.ui_zoom());
                 windows::restore_main(&handle, &main);
-                // Without a tray icon the window is the only way back to Wangle.AI Media, so it opens.
+                // Without a tray icon the window is the only way back to Wange Studio, so it opens.
                 let show = settings.general.hide_tray_icon
                     || (!background && !settings.general.start_minimized);
                 if show && windows::SHOW_ON_CREATE {
@@ -174,7 +174,7 @@ fn main() {
         })
         .on_window_event(|window, event| {
             // The main window's theme changed (Windows switched between light and dark, or
-            // Wangle.AI Media's theme now follows it): the Mica behind it switches too (it was picked only
+            // Wange Studio's theme now follows it): the Mica behind it switches too (it was picked only
             // when the window opened).
             if window.label() == "main"
                 && let WindowEvent::ThemeChanged(_) = event
@@ -192,8 +192,8 @@ fn main() {
                     windows::update_dock(window.app_handle(), false);
                     windows::release_main_later(window.app_handle());
                 } else {
-                    // "Close button hides to the tray" is off: the close button quits Wangle.AI Media (it
-                    // used to close just the window and leave Wangle.AI Media running with no way back).
+                    // "Close button hides to the tray" is off: the close button quits Wange Studio (it
+                    // used to close just the window and leave Wange Studio running with no way back).
                     let app = window.app_handle().clone();
                     tauri::async_runtime::spawn(async move { quit(&app).await });
                 }
@@ -311,17 +311,17 @@ fn main() {
             commands::clipboard_write,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building Wangle.AI Media");
+        .expect("error while building Wange Studio");
 
     app.run(|app, event| {
-        // Wangle.AI Media lives in the tray: closing the last window must not exit.
+        // Wange Studio lives in the tray: closing the last window must not exit.
         if let RunEvent::ExitRequested { api, code, .. } = &event
             && code.is_none()
             && !QUITTING.load(Ordering::SeqCst)
         {
             api.prevent_exit();
         }
-        // macOS: clicking the Dock icon (or `open -a Wangle.AI Media`) brings back the hidden main window.
+        // macOS: clicking the Dock icon (or `open -a Wange Studio`) brings back the hidden main window.
         #[cfg(target_os = "macos")]
         if let RunEvent::Reopen { .. } = &event {
             windows::show_main(app);
@@ -330,7 +330,7 @@ fn main() {
     });
 }
 
-/// macOS app menu: the standard menu plus "Show Wangle.AI Media" (⌘0), so the main window can always be
+/// macOS app menu: the standard menu plus "Show Wange Studio" (⌘0), so the main window can always be
 /// reached even when the menu-bar icon is hidden.
 #[cfg(target_os = "macos")]
 fn mac_menu(app: &AppHandle) -> tauri::Result<()> {
@@ -342,7 +342,7 @@ fn mac_menu(app: &AppHandle) -> tauri::Result<()> {
         let show = MenuItem::with_id(
             app,
             "show-main",
-            "Show Wangle.AI Media",
+            "Show Wange Studio",
             true,
             Some("CmdOrCtrl+0"),
         )?;
@@ -364,7 +364,7 @@ pub async fn quit(app: &AppHandle) {
         return;
     }
     if let Some(core) = app.try_state::<Core>() {
-        // "Continue downloads when Wangle.AI Media starts" (#213): remember what is running, as an update does.
+        // "Continue downloads when Wange Studio starts" (#213): remember what is running, as an update does.
         if core.settings().downloads.continue_on_start {
             core.shutdown_for_restart().await;
         } else {
@@ -410,7 +410,7 @@ pub fn apply_shell_settings(app: &AppHandle, settings: &Settings) {
     tray::sync_visibility(app, settings.general.hide_tray_icon);
 }
 
-/// Whether Wangle.AI Media's startup entry is turned off in Task Manager or Settings › Apps › Startup.
+/// Whether Wange Studio's startup entry is turned off in Task Manager or Settings › Apps › Startup.
 /// Windows keeps that choice beside the Run entry; the first byte is odd when it's off.
 #[cfg(windows)]
 fn startup_turned_off_in_windows(app: &AppHandle) -> bool {
@@ -474,7 +474,7 @@ fn mica_dark(theme: prism_core::settings::Theme, system: Option<tauri::Theme>) -
     }
 }
 
-/// The theme a window is told to keep: Wangle.AI Media's own, or none to follow the system.
+/// The theme a window is told to keep: Wange Studio's own, or none to follow the system.
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 fn window_theme(theme: prism_core::settings::Theme) -> Option<tauri::Theme> {
     match theme {
@@ -506,9 +506,9 @@ pub(crate) fn apply_window_material(window: &tauri::WebviewWindow, settings: &Se
                 );
             }
         }
-        // The window keeps Wangle.AI Media's theme. Left to follow Windows, it took the system's back on
+        // The window keeps Wange Studio's theme. Left to follow Windows, it took the system's back on
         // every settings broadcast (one comes after waking from sleep), which turned the Mica
-        // light under Wangle.AI Media's dark theme, or dark under the light one (#174).
+        // light under Wange Studio's dark theme, or dark under the light one (#174).
         let _ = window.set_theme(window_theme(settings.appearance.theme));
         if settings.appearance.window_material {
             let dark = mica_dark(settings.appearance.theme, window.theme().ok());
@@ -578,7 +578,7 @@ fn handle_args(app: &AppHandle, argv: &[String]) {
 }
 
 /// Linux (#40): glibc gives threads that allocate their own memory arenas, and memory freed in
-/// them rarely goes back to the system, so a download with 32 connections left Wangle.AI Media holding a
+/// them rarely goes back to the system, so a download with 32 connections left Wange Studio holding a
 /// few times what it used. Two arenas are plenty (measured: same speed, half the peak).
 fn limit_malloc_arenas() {
     #[cfg(all(target_os = "linux", target_env = "gnu"))]
@@ -844,7 +844,7 @@ fn side_effects(
             }
         }
         CoreEvent::MediaJob(job) => {
-            // A long conversion that finished while nobody was looking at Wangle.AI Media.
+            // A long conversion that finished while nobody was looking at Wange Studio.
             use prism_core::media::{JobState, MediaOp};
             let took = job.finished_at.zip(job.started_at).map(|(b, a)| b - a);
             let looking = app

@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-accent="prism">
 <head>
 <meta charset="utf-8">
-<title>Wangle.AI Media — Moodboard</title>
+<title>Wange Studio — Moodboard</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="../app/src/design/fonts.css">
 <link rel="stylesheet" href="../app/src/design/tokens.css">
@@ -113,7 +113,7 @@
 <div class="page">
   <div class="hero">
     <div>
-      <div class="brandrow"><span class="tile" id="tile"></span>Wangle.AI Media</div>
+      <div class="brandrow"><span class="tile" id="tile"></span>Wange Studio</div>
       <h1>One beam.<br><span>Many rays.</span></h1>
       <p>A download manager that splits every file into parallel segments — and a visual language built on the same idea: calm obsidian surfaces, liquid glass for the chrome, and a single spectral accent that only appears where light is actually moving.</p>
       <div class="tags"><span>Liquid glass</span><span>Obsidian solids</span><span>Dense, calm data</span><span>Spectral segments</span><span>Inter + JetBrains Mono</span></div>
@@ -235,9 +235,9 @@
     document.getElementById("beam").innerHTML = s;
   })();
 
-  var acc = [["Wangle.AI Media", "#6461f2", "#8e8cff", "#5653ea", "#4f4be0", "signature"], ["Cyan", "#36c5e6", "#4fd3ee", "#0b7fa0", "#0a7899"], ["Emerald", "#2fc489", "#46d99c", "#087f53", "#087f53"], ["Amber", "#f2b54a", "#f5bd55", "#a86200", "#a35f00"], ["Rose", "#d03a64", "#ff8aa5", "#cf3760", "#c42d58"], ["Graphite", "#e6e8ee", "#d6d9e2", "#1f2229", "#2b2f38"]];
+  var acc = [["Wange Studio", "#6461f2", "#8e8cff", "#5653ea", "#4f4be0", "signature"], ["Cyan", "#36c5e6", "#4fd3ee", "#0b7fa0", "#0a7899"], ["Emerald", "#2fc489", "#46d99c", "#087f53", "#087f53"], ["Amber", "#f2b54a", "#f5bd55", "#a86200", "#a35f00"], ["Rose", "#d03a64", "#ff8aa5", "#cf3760", "#c42d58"], ["Graphite", "#e6e8ee", "#d6d9e2", "#1f2229", "#2b2f38"]];
   document.getElementById("accents").innerHTML = acc.map(function (a) {
-    return '<div class="sw accent-pair"><div class="c"><span style="background:' + a[1] + ';color:' + (a[0] === "Wangle.AI Media" || a[0] === "Rose" ? "#fff" : "#111") + '">' + a[1] + '</span><span style="background:' + a[3] + ';color:#fff">' + a[3] + '</span></div><div class="l"><b>' + a[0] + (a[5] ? ' <span class="badge badge--accent" style="margin-left:4px">default</span>' : "") + "</b><code>text " + a[2] + " / " + a[4] + "</code></div></div>";
+    return '<div class="sw accent-pair"><div class="c"><span style="background:' + a[1] + ';color:' + (a[0] === "Wange Studio" || a[0] === "Rose" ? "#fff" : "#111") + '">' + a[1] + '</span><span style="background:' + a[3] + ';color:#fff">' + a[3] + '</span></div><div class="l"><b>' + a[0] + (a[5] ? ' <span class="badge badge--accent" style="margin-left:4px">default</span>' : "") + "</b><code>text " + a[2] + " / " + a[4] + "</code></div></div>";
   }).join("");
   var rd = [["canvas", "#07080b"], ["sunken", "#090a0e"], ["base", "#0d0e13"], ["raised", "#14151c"], ["overlay", "#1a1b23"], ["text-3", "#888da1"], ["text-2", "#a3a7b5"], ["text-1", "#eceef4"]];
   var rl = [["canvas", "#e6e8ee"], ["sunken", "#f0f1f5"], ["base", "#fbfbfd"], ["raised", "#ffffff"], ["text-3", "#5e6373"], ["text-2", "#4a4f5c"], ["text-1", "#111318"]];

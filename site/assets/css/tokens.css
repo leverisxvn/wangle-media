@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Wangle.AI Media — Design Tokens
+   Wange Studio — Design Tokens
    --------------------------------------------------------------------------
    Single source of truth for colour, type, spacing, radii, elevation, glass
    materials and motion. Import once, before base.css:
@@ -167,7 +167,7 @@
   --blur-xl: 64px;   /* floating mini window over arbitrary desktops        */
   --glass-saturate: 170%;
 
-  /* ---- Wangle.AI Media spectrum ----------------------------------------------------
+  /* ---- Wange Studio spectrum ----------------------------------------------------
      The brand signature: one beam split into many. Used for connection /
      segment bars (connection n → --spectrum-n), the logo, and celebratory
      moments. NOT for generic UI chrome.                                    */
@@ -418,7 +418,7 @@
      --accent-glow     soft halo for focus rings and active progress
    -------------------------------------------------------------------------- */
 
-/* Wangle.AI Media (signature violet-blue) — default */
+/* Wange Studio (signature violet-blue) — default */
 :root,
 [data-accent="prism"] {
   --accent: #8e8cff; --accent-rgb: 124 120 255;

@@ -1,4 +1,4 @@
-name: Wangle.AI Media installers
+name: Wange Studio installers
 
 on:
   workflow_dispatch:

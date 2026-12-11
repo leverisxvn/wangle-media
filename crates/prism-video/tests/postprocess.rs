@@ -20,8 +20,8 @@ fn base_job(output: &Path) -> PostProcess {
         container: Container::Mp4,
         audio_conversion: None,
         metadata: Some(Metadata {
-            title: Some("Wangle.AI Media Test: \"Video\"".into()),
-            artist: Some("Wangle.AI Media Uploader".into()),
+            title: Some("Wange Studio Test: \"Video\"".into()),
+            artist: Some("Wange Studio Uploader".into()),
             date: Some("20260901".into()),
             comment: Some("https://example.com/watch?v=1".into()),
             description: Some("Line 1\nLine 2 = ok".into()),
@@ -320,7 +320,7 @@ fn make_media() -> Media {
         &thumb,
     )
     .unwrap();
-    std::fs::write(&subs, "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nHello Wangle.AI Media\n\n00:00:02.000 --> 00:00:04.000\nSecond cue\n").unwrap();
+    std::fs::write(&subs, "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nHello Wange Studio\n\n00:00:02.000 --> 00:00:04.000\nSecond cue\n").unwrap();
     Media {
         dir,
         video,
@@ -407,8 +407,8 @@ async fn local_mux_with_subs_thumbnail_metadata_chapters() {
                 assert_eq!(att["tags"]["filename"], "cover.jpg");
             }
         }
-        assert_eq!(tag(&v, "title"), Some("Wangle.AI Media Test: \"Video\""));
-        assert_eq!(tag(&v, "artist"), Some("Wangle.AI Media Uploader"));
+        assert_eq!(tag(&v, "title"), Some("Wange Studio Test: \"Video\""));
+        assert_eq!(tag(&v, "artist"), Some("Wange Studio Uploader"));
         assert_eq!(tag(&v, "date"), Some("20260901"));
         assert_eq!(tag(&v, "comment"), Some("https://example.com/watch?v=1"));
         let chapters = v["chapters"].as_array().unwrap();
@@ -476,7 +476,7 @@ async fn local_audio_conversions() {
         if fmt == AudioFormat::Mp3 {
             let br: u64 = v["format"]["bit_rate"].as_str().unwrap().parse().unwrap();
             assert!(br > 250_000, "mp3 bitrate {br}");
-            assert_eq!(tag(&v, "title"), Some("Wangle.AI Media Test: \"Video\""));
+            assert_eq!(tag(&v, "title"), Some("Wange Studio Test: \"Video\""));
             assert_eq!(v["chapters"].as_array().unwrap().len(), 2);
         }
         match fmt {
@@ -486,9 +486,9 @@ async fn local_audio_conversions() {
                 a["tags"]["artist"]
                     .as_str()
                     .or(a["tags"]["ARTIST"].as_str()),
-                Some("Wangle.AI Media Uploader")
+                Some("Wange Studio Uploader")
             ),
-            _ => assert_eq!(tag(&v, "artist"), Some("Wangle.AI Media Uploader"), "{fmt:?}"),
+            _ => assert_eq!(tag(&v, "artist"), Some("Wange Studio Uploader"), "{fmt:?}"),
         }
     }
 }

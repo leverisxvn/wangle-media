@@ -7,7 +7,7 @@
 //! never count as the browser extension.
 //!
 //! Before it sends anything, the host makes sure the server on that port is this app and not
-//! another program that took the port after Wangle.AI Media quit without removing `ipc.json`
+//! another program that took the port after Wange Studio quit without removing `ipc.json`
 //! (GHSA-p4jr-mgjh-7vfr): `GET /v1/health` with an `X-Wangle-Media-Challenge` header is answered with
 //! a `proof`, an HMAC of the challenge under the token, which only a holder of the token can
 //! compute. `challenge: true` in `ipc.json` tells the host to ask; without it (an older app)
@@ -195,7 +195,7 @@ async fn health(
     headers: HeaderMap,
 ) -> (StatusCode, Json<serde_json::Value>) {
     // Health is unauthenticated on purpose (the host polls it while launching the app),
-    // but only reveals that Wangle.AI Media runs; the version is shown to authenticated callers.
+    // but only reveals that Wange Studio runs; the version is shown to authenticated callers.
     let authed = authorized(&state, &headers);
     let mut body = if authed {
         serde_json::json!({"ok": true, "app": "wangle-media", "version": env!("CARGO_PKG_VERSION")})

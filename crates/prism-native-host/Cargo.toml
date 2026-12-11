@@ -1,6 +1,6 @@
 [package]
 name = "prism-native-host"
-description = "Native messaging host bridging the Wangle.AI Media browser extension to the Wangle.AI Media app (plus reusable host-registration library)"
+description = "Native messaging host bridging the Wange Studio browser extension to the Wange Studio app (plus reusable host-registration library)"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

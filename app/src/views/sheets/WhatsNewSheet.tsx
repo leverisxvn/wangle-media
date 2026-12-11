@@ -11,7 +11,7 @@ import { versionNewer } from "../../lib/version";
 type Change = { since: string; icon: IconName; title: string; body: string; credit?: string; action?: "sounds" | "language" | "appearance" | "tools" | "statistics" | "automation" };
 
 /**
- * What this version brings (shown once after an update, and from About Wangle.AI Media), then what the
+ * What this version brings (shown once after an update, and from About Wange Studio), then what the
  * version before brought, for people updating from older ones. Titles and bodies are translated
  * where they're shown; `since` is the version that brought it; `credit` is the contributor's handle.
  */
@@ -26,7 +26,7 @@ const CHANGES: Change[] = [
     since: "1.3.3",
     icon: "torrent",
     title: tk("Faster torrents"),
-    body: tk("Peers can now connect to Wangle.AI Media too, and a torrent that stands still starts again by itself."),
+    body: tk("Peers can now connect to Wange Studio too, and a torrent that stands still starts again by itself."),
     credit: "MrBlizo",
   },
   {
@@ -41,7 +41,7 @@ const CHANGES: Change[] = [
     since: "1.3.3",
     icon: "monitor",
     title: tk("System title bar"),
-    body: tk("Wangle.AI Media's windows can have the system's own title bar and frame."),
+    body: tk("Wange Studio's windows can have the system's own title bar and frame."),
     credit: "limburatorul",
     action: "appearance",
   },
@@ -49,14 +49,14 @@ const CHANGES: Change[] = [
     since: "1.3.3",
     icon: "lock",
     title: tk("Browser sign-in"),
-    body: tk("Choose the sites whose browser sign-in Wangle.AI Media may use for downloads."),
+    body: tk("Choose the sites whose browser sign-in Wange Studio may use for downloads."),
     credit: "limburatorul",
   },
   {
     since: "1.3.3",
     icon: "globe",
     title: tk("Persian"),
-    body: tk("Wangle.AI Media speaks Persian."),
+    body: tk("Wange Studio speaks Persian."),
     credit: "EbiDevSharp",
     action: "language",
   },
@@ -72,7 +72,7 @@ const CHANGES: Change[] = [
     since: "1.3.2",
     icon: "sidebar",
     title: tk("Narrow sidebar"),
-    body: tk("The button next to the Wangle.AI Media logo narrows the sidebar to its icons."),
+    body: tk("The button next to the Wange Studio logo narrows the sidebar to its icons."),
     credit: "JlassiRafet",
   },
   {
@@ -86,13 +86,13 @@ const CHANGES: Change[] = [
     since: "1.3.2",
     icon: "subtitle",
     title: tk("Auto-generated subtitles"),
-    body: tk("When a video has no subtitles in your languages, Wangle.AI Media can save the ones the site made automatically."),
+    body: tk("When a video has no subtitles in your languages, Wange Studio can save the ones the site made automatically."),
   },
   {
     since: "1.3.2",
     icon: "globe",
     title: tk("Greek"),
-    body: tk("Wangle.AI Media speaks Greek."),
+    body: tk("Wange Studio speaks Greek."),
     credit: "Camthalion77",
     action: "language",
   },
@@ -110,7 +110,7 @@ export function WhatsNewSheet() {
       <header className="whatsnew__head">
         <BrandTile size={52} />
         <div>
-          <h2>{t("Wangle.AI Media {version} is here", { version })}</h2>
+          <h2>{t("Wange Studio {version} is here", { version })}</h2>
           <p className="text-secondary">{t("Batch downloads and video editing in one desktop workspace.")}</p>
         </div>
       </header>
@@ -173,7 +173,7 @@ function ChangeList({ changes }: { changes: Change[] }) {
 }
 
 /**
- * Opens "What's new" once after Wangle.AI Media was updated, when the main window is on screen (not while
+ * Opens "What's new" once after Wange Studio was updated, when the main window is on screen (not while
  * it starts hidden in the tray). A fresh install shows the onboarding instead and only records
  * the version.
  */

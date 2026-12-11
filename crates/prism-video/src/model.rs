@@ -57,7 +57,7 @@ pub struct VideoOptions {
     /// Extra raw yt-dlp arguments appended before the URL (power users).
     pub extra_ytdlp_args: Vec<String>,
     /// Codec preferred when a video has several at the same quality ("av1", "vp9", "h264");
-    /// `None` = Wangle.AI Media's usual order. See [`crate::choices::compute_choices_preferring`].
+    /// `None` = Wange Studio's usual order. See [`crate::choices::compute_choices_preferring`].
     #[serde(deserialize_with = "empty_as_none")]
     pub preferred_codec: Option<String>,
 }

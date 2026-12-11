@@ -87,7 +87,7 @@ function videoFileStem(template: string, title: string, pageUrl: string): string
   let out = title;
   if (tpl) {
     out = tpl.replaceAll("%(title)s", () => title).replaceAll("%(id)s", () => videoId(pageUrl) ?? "");
-    // Fields Wangle.AI Media doesn't know, and the brackets they leave empty.
+    // Fields Wange Studio doesn't know, and the brackets they leave empty.
     for (let start = out.indexOf("%("); start >= 0; start = out.indexOf("%(")) {
       const end = out.indexOf(")s", start);
       if (end < 0) break;
@@ -155,7 +155,7 @@ export default function VideoWindow({ id }: { id: string }) {
   const container = (["mp4", "mkv", "webm"] as const).find((c) => c === settings?.video.container) ?? "mp4";
   const containerName = container === "webm" ? "WebM" : container.toUpperCase();
 
-  // A tool Wangle.AI Media downloads before it can read the formats (first use, #172): its progress.
+  // A tool Wange Studio downloads before it can read the formats (first use, #172): its progress.
   const [fetching, setFetching] = useState<{ tool: string; downloaded: number; total?: number | null } | null>(null);
   useEffect(() => {
     let off: (() => void) | undefined;

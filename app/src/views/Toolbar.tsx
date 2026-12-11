@@ -95,7 +95,7 @@ export function Toolbar() {
       <span className="spacer" aria-hidden="true" />
       <SearchBox />
       {/* Without a tray icon its Quit is gone, so the window has one (#60). */}
-      {noTray && <IconButton icon="power" label={t("Quit Wangle.AI Media")} onClick={() => void api.quit()} />}
+      {noTray && <IconButton icon="power" label={t("Quit Wange Studio")} onClick={() => void api.quit()} />}
       {/* Settings is the gear at the bottom of the sidebar; without the sidebar it's here. */}
       {compact && <IconButton icon="options" label={t("Settings")} kbd="Ctrl ," onClick={() => ui().openSheet({ kind: "settings" })} />}
       <Caption />

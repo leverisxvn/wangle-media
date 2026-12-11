@@ -1,6 +1,6 @@
 # prism-video
 
-Video backend for Wangle.AI Media: a self-contained abstraction over **yt-dlp + ffmpeg (+ deno)**.
+Video backend for Wange Studio: a self-contained abstraction over **yt-dlp + ffmpeg (+ deno)**.
 It has no dependency on `prism-engine` or `prism-core`. The core uses it like this:
 
 ```rust
@@ -148,7 +148,7 @@ yt-dlp --ignore-config [--ffmpeg-location D] [--js-runtimes deno:PATH] [--proxy 
 * Every referenced format is a single `http`/`https` file. HLS, DASH and fragmented formats don't qualify.
 * The video is not live, upcoming or post-live.
 * Nothing is DRM-protected.
-* SponsorBlock is not set to **Remove**. Mark is supported: Wangle.AI Media fetches the segments itself and adds them as chapters.
+* SponsorBlock is not set to **Remove**. Mark is supported: Wange Studio fetches the segments itself and adds them as chapters.
 * No part of the video is asked for (`OutputOptions.section`). Fetching the whole file to keep a minute of it would waste the rest.
 
 Otherwise the result is `Plan::YtDlp`, with `reason` set.

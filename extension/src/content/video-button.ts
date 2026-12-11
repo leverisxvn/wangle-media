@@ -165,14 +165,14 @@ export class VideoButton {
   private observer: MutationObserver | null = null;
   private cache = new Map<string, { at: number; res: Promise<VideoOptionsResult | undefined> }>();
   private scanQueued = false;
-  /** The video under the last right-click (for the context menu's "Download with Wangle.AI Media"). */
+  /** The video under the last right-click (for the context menu's "Download with Wange Studio"). */
   private contextVideo: { v: HTMLVideoElement; at: number } | null = null;
 
   setVideoSites(sites: string[]): void {
     this.videoSites = sites;
   }
 
-  /** The "Download" pill, or a small round Wangle.AI Media button that covers less of the video (#215). */
+  /** The "Download" pill, or a small round Wange Studio button that covers less of the video (#215). */
   setStyle(style: VideoButtonStyle): void {
     this.compact = style === 'compact';
     this.wrap?.classList.toggle('compact', this.compact);
@@ -469,7 +469,7 @@ export class VideoButton {
     this.contextVideo = v ? { v, at: Date.now() } : null;
   };
 
-  /** Opens the Wangle.AI Media menu over the right-clicked video; false when there is none (any more). */
+  /** Opens the Wange Studio menu over the right-clicked video; false when there is none (any more). */
   openForContextMenu(): boolean {
     const c = this.contextVideo;
     this.contextVideo = null;
@@ -582,7 +582,7 @@ export class VideoButton {
   }
 
   private renderMenu(title: string, key: string, res: VideoOptionsResult | undefined): void {
-    const head = `<div class="head">${prismMark(16)}<span class="t">${esc(res?.title || title)}</span><span class="src">${res?.source === 'probe' ? 'Wangle.AI Media' : t('detected')}</span></div>`;
+    const head = `<div class="head">${prismMark(16)}<span class="t">${esc(res?.title || title)}</span><span class="src">${res?.source === 'probe' ? 'Wange Studio' : t('detected')}</span></div>`;
     if (!res) {
       this.menu.innerHTML = `${head}<div class="note">${t('overlayRestarting')}</div>`;
       return;

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Wangle.AI Media MSI fragment: browser native messaging registration + magnet: handler.
+<!-- Wange Studio MSI fragment: browser native messaging registration + magnet: handler.
      Linked into Tauri's WiX template through bundle.windows.wix.fragmentPaths and
      componentRefs (WangleMediaHostRegistration). -->
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">

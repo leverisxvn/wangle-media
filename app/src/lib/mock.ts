@@ -706,7 +706,7 @@ const commands: Record<string, (args: Record<string, unknown>) => unknown> = {
     queues,
     settings,
     grabberProjects,
-    dataDir: "C:\\Users\\you\\AppData\\Roaming\\Wangle.AI Media",
+    dataDir: "C:\\Users\\you\\AppData\\Roaming\\Wange Studio",
     captures: [],
   }),
   update_settings: ({ patch }) => {
@@ -1071,8 +1071,8 @@ const commands: Record<string, (args: Record<string, unknown>) => unknown> = {
       emitApp("update-progress", [i * 800_000, 16_000_000]);
     }
   },
-  extension_dir: () => "C:\\Program Files\\Wangle.AI Media\\extension",
-  extension_folder: ({ firefox }) => `C:\\Users\\you\\AppData\\Local\\Wangle.AI Media\\extension\\${firefox ? "firefox" : "chromium"}`,
+  extension_dir: () => "C:\\Program Files\\Wange Studio\\extension",
+  extension_folder: ({ firefox }) => `C:\\Users\\you\\AppData\\Local\\Wange Studio\\extension\\${firefox ? "firefox" : "chromium"}`,
   open_browser: () => {
     // Demo: pretend the user installs the extension a few seconds after the page opens.
     if (!mockExtSeen) setTimeout(() => (mockExtSeen = Date.now()), 6000);
@@ -1153,7 +1153,7 @@ const commands: Record<string, (args: Record<string, unknown>) => unknown> = {
     deno: { tool: "deno", source: "managed", version: "2.9.7", path: "…\tools\deno.exe" },
   }),
   integration_status: () => ({
-    hostPath: "C:\\Program Files\\Wangle.AI Media\\prism-native-host.exe",
+    hostPath: "C:\\Program Files\\Wange Studio\\prism-native-host.exe",
     extensionConnected: mockExtSeen > 0,
     extensionVersion: mockExtSeen > 0 ? (demoParam("oldext") ? "1.0.0" : "1.2.11") : null,
     extensionInstallType: mockExtSeen > 0 ? (demoParam("exttype") ?? (mockExtFromStore ? "normal" : "development")) : null,
@@ -1176,7 +1176,7 @@ const commands: Record<string, (args: Record<string, unknown>) => unknown> = {
     ).map(([browser, name, installed, registered]) => ({ browser, name, installed, supported: true, registered, pointsToThisHost: registered, manifestPath: null })),
   }),
   free_space: () => 412 * GB,
-  data_dir: () => "C:\\Users\\you\\AppData\\Roaming\\Wangle.AI Media",
+  data_dir: () => "C:\\Users\\you\\AppData\\Roaming\\Wange Studio",
   pause_items: ({ ids }) => setStatus(ids as string[], "paused"),
   start_items: ({ ids }) => setStatus(ids as string[], "downloading"),
   pause_all: () => setStatus(Object.values(items).filter((i) => i.status === "downloading").map((i) => i.id), "paused"),

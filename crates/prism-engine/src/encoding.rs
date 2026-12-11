@@ -39,7 +39,7 @@ impl Coding {
 }
 
 /// A file meant to stay compressed: a `.gz` archive that a server also marks with
-/// `Content-Encoding: gzip`. Browsers keep those as they are, so does Wangle.AI Media.
+/// `Content-Encoding: gzip`. Browsers keep those as they are, so does Wange Studio.
 pub(crate) fn stays_encoded(final_path: &Path) -> bool {
     final_path
         .extension()

@@ -126,7 +126,7 @@ pub struct TrayState {
 
 pub fn create(app: &AppHandle) -> tauri::Result<TrayIcon> {
     let item = |id: &str, text: &str| MenuItem::with_id(app, id, tr(text, &[]), true, None::<&str>);
-    let show = item("show", "Open Wangle.AI Media")?;
+    let show = item("show", "Open Wange Studio")?;
     let add = item("add", "Add URL…")?;
     let pause = item("pause_all", "Pause all")?;
     let resume = item("resume_all", "Resume all")?;
@@ -146,7 +146,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<TrayIcon> {
     let mini = item("mini", "Mini window")?;
     let drop = item("dropzone", "Drop zone")?;
     let hide = item("hide_tray", HIDE_LABEL)?;
-    let quit = item("quit", "Quit Wangle.AI Media")?;
+    let quit = item("quit", "Quit Wange Studio")?;
     let sep = || PredefinedMenuItem::separator(app);
     let menu = Menu::with_items(
         app,
@@ -168,14 +168,14 @@ pub fn create(app: &AppHandle) -> tauri::Result<TrayIcon> {
     app.manage(TrayState {
         limiter: limiter.clone(),
         items: vec![
-            (show.clone(), "Open Wangle.AI Media"),
+            (show.clone(), "Open Wange Studio"),
             (add.clone(), "Add URL…"),
             (pause.clone(), "Pause all"),
             (resume.clone(), "Resume all"),
             (mini.clone(), "Mini window"),
             (drop.clone(), "Drop zone"),
             (hide.clone(), HIDE_LABEL),
-            (quit.clone(), "Quit Wangle.AI Media"),
+            (quit.clone(), "Quit Wange Studio"),
         ],
     });
 
@@ -192,7 +192,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<TrayIcon> {
     let tray = TrayIconBuilder::with_id(TRAY_ID)
         .icon(Image::from_bytes(icon_bytes(false))?)
         .icon_as_template(cfg!(target_os = "macos"))
-        .tooltip("Wangle.AI Media")
+        .tooltip("Wange Studio")
         .menu(&menu)
         .show_menu_on_left_click(false)
         .on_menu_event(|app, event| {
@@ -218,7 +218,7 @@ pub fn create(app: &AppHandle) -> tauri::Result<TrayIcon> {
                     let _ = app.state::<Core>().update_settings(&serde_json::json!({
                         "general": { "hideTrayIcon": true }
                     }));
-                    // The menu that offered this is gone now: open the window so Wangle.AI Media is not left
+                    // The menu that offered this is gone now: open the window so Wange Studio is not left
                     // running with nothing on screen to click.
                     if !crate::windows::main_is_open(&app) {
                         crate::windows::show_main(&app);
@@ -283,10 +283,10 @@ pub fn update(app: &AppHandle, active: usize, speed: u64, icon_changed: bool) {
         return;
     };
     let tooltip = if active == 0 {
-        tr("Wangle.AI Media — idle", &[])
+        tr("Wange Studio — idle", &[])
     } else {
         tr(
-            "Wangle.AI Media — {count} downloading · {speed}",
+            "Wange Studio — {count} downloading · {speed}",
             &[
                 ("count", &active.to_string()),
                 ("speed", &human_speed(speed)),

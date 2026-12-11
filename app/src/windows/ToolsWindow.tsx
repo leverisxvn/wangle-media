@@ -87,7 +87,7 @@ const demoPath = (name: string) => `C:\\Users\\you\\Downloads\\${name}`;
 /**
  * Tools: convert pictures, music and videos into other formats, or make them smaller for a size
  * limit (Discord, e-mail, WhatsApp). Results go next to the originals; the jobs keep running in
- * Wangle.AI Media when the window closes.
+ * Wange Studio when the window closes.
  */
 export default function ToolsWindow({ request }: { request: ToolsRequest }) {
   const saved = useMemo(remembered, []);
@@ -306,7 +306,7 @@ export default function ToolsWindow({ request }: { request: ToolsRequest }) {
               <Icon name={tab === "convert" ? "convert" : "shrink"} size={26} />
             </span>
             <b>{t("Drop pictures, music or videos here")}</b>
-            <span className="t-small text-tertiary">{tab === "convert" ? t("Or choose files. Several at once get the same format.") : t("Or choose files. Wangle.AI Media fits each one under the size you pick.")}</span>
+            <span className="t-small text-tertiary">{tab === "convert" ? t("Or choose files. Several at once get the same format.") : t("Or choose files. Wange Studio fits each one under the size you pick.")}</span>
             <span className="btn btn--sm">
               <Icon name="folder-open" size={14} /> {t("Choose files…")}
             </span>
@@ -529,7 +529,7 @@ export default function ToolsWindow({ request }: { request: ToolsRequest }) {
         }} />
       )}
       <footer className="dialog__footer">
-        {ffmpegMissing && !fetching && <span className="t-small text-tertiary tools__note">{t("The first time, Wangle.AI Media downloads the converter (FFmpeg).")}</span>}
+        {ffmpegMissing && !fetching && <span className="t-small text-tertiary tools__note">{t("The first time, Wange Studio downloads the converter (FFmpeg).")}</span>}
         <span className="spacer" />
         <button type="button" className="btn btn--ghost" onClick={() => void win.close()}>
           {t("Close")}

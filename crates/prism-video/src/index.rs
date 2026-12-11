@@ -8,7 +8,7 @@
 
 /// How much of a file is read first: the header and the index are almost always in it.
 pub const HEAD: u64 = 64 * 1024;
-/// The furthest into a file Wangle.AI Media reads to find the index.
+/// The furthest into a file Wange Studio reads to find the index.
 pub const MAX_HEAD: u64 = 4 << 20;
 
 /// One piece of the file: from a keyframe to the next piece.

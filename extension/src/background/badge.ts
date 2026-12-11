@@ -16,7 +16,7 @@ export function setTabCount(tabId: number, count: number): void {
 export function showUnreachable(on: boolean, title?: string): void {
   action.setBadgeText({ text: on ? '!' : '' }).catch(() => {});
   if (on) action.setBadgeBackgroundColor({ color: '#e5484d' }).catch(() => {});
-  action.setTitle({ title: on ? `Wangle.AI Media — ${title ?? t('badgeUnreachable')}` : 'Wangle.AI Media' }).catch(() => {});
+  action.setTitle({ title: on ? `Wange Studio — ${title ?? t('badgeUnreachable')}` : 'Wange Studio' }).catch(() => {});
 }
 
 export function reflectConnection(c: ConnectionInfo): void {

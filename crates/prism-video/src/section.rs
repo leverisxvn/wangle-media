@@ -5,7 +5,7 @@ use serde::de::{Deserializer, Error as _};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-/// The shortest part Wangle.AI Media cuts, in seconds.
+/// The shortest part Wange Studio cuts, in seconds.
 pub const MIN_LENGTH: f64 = 1.0;
 
 /// A part of a video, in seconds from its start. The times also deserialize from clock

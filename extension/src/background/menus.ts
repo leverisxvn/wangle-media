@@ -46,8 +46,8 @@ export async function sendSingleLink(url: string, referrer: string | undefined, 
 }
 
 /**
- * "Download with Wangle.AI Media" on a video/audio element that plays a `blob:` (MSE) stream, which has
- * no URL to hand over: open the page's Wangle.AI Media video menu for that element (it knows the post on
+ * "Download with Wange Studio" on a video/audio element that plays a `blob:` (MSE) stream, which has
+ * no URL to hand over: open the page's Wange Studio video menu for that element (it knows the post on
  * a feed and the streams it loaded); without the in-page button, let the app read the page.
  */
 async function downloadElementVideo(info: chrome.contextMenus.OnClickData, tab: chrome.tabs.Tab | undefined): Promise<void> {

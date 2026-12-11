@@ -3,7 +3,7 @@
 //! The autostart plugin registers `$APPIMAGE` when there is one and the running binary
 //! otherwise. An extracted AppImage has no `$APPIMAGE`, so the entry pointed at
 //! `AppDir/usr/bin/prism`, which skips `AppRun`: at login WebKitGTK then looked for its helper
-//! processes in the wrong place and Wangle.AI Media crashed. The entry is pointed at `AppRun` instead.
+//! processes in the wrong place and Wange Studio crashed. The entry is pointed at `AppRun` instead.
 
 use std::path::Path;
 #[cfg(target_os = "linux")]
@@ -27,7 +27,7 @@ fn extracted_apprun() -> Option<(PathBuf, PathBuf)> {
         .then_some((appdir, apprun))
 }
 
-/// Point the login entry at `AppRun` when Wangle.AI Media runs from an extracted AppImage. Call it after
+/// Point the login entry at `AppRun` when Wange Studio runs from an extracted AppImage. Call it after
 /// the autostart entry was created; it leaves every other install alone.
 #[cfg(target_os = "linux")]
 pub fn fix_autostart_entry(app_name: &str) {
@@ -109,16 +109,16 @@ mod tests {
     #[test]
     fn entry_points_at_apprun() {
         let exec = exec_line(
-            Path::new("/home/me/Apps/Wangle.AI Media AppDir"),
-            Path::new("/home/me/Apps/Wangle.AI Media AppDir/AppRun"),
+            Path::new("/home/me/Apps/Wange Studio AppDir"),
+            Path::new("/home/me/Apps/Wange Studio AppDir/AppRun"),
         );
         assert_eq!(
             exec,
-            r#"Exec=env "APPDIR=/home/me/Apps/Wangle.AI Media AppDir" "/home/me/Apps/Wangle.AI Media AppDir/AppRun" --background"#
+            r#"Exec=env "APPDIR=/home/me/Apps/Wange Studio AppDir" "/home/me/Apps/Wange Studio AppDir/AppRun" --background"#
         );
         assert_eq!(quote(r#"a"b$c%d\e"#), r#""a\\"b\\$c%%d\\\\e""#);
 
-        let entry = "[Desktop Entry]\nType=Application\nName=Wangle.AI Media\nExec=/x/usr/bin/wangle-media --background\nTerminal=false";
+        let entry = "[Desktop Entry]\nType=Application\nName=Wange Studio\nExec=/x/usr/bin/wangle-media --background\nTerminal=false";
         let fixed = with_exec(entry, &exec).unwrap();
         assert!(fixed.contains(&exec));
         assert!(!fixed.contains("usr/bin/prism"));

@@ -14,7 +14,7 @@ use anyhow::{Context, Result, anyhow, bail};
 pub fn extract_zip(archive: &Path) -> Result<PathBuf> {
     let file = File::open(archive).context("open the ZIP")?;
     let mut zip =
-        zip::ZipArchive::new(file).map_err(|e| anyhow!("not a ZIP Wangle.AI Media can read: {e}"))?;
+        zip::ZipArchive::new(file).map_err(|e| anyhow!("not a ZIP Wange Studio can read: {e}"))?;
     let parent = archive
         .parent()
         .ok_or_else(|| anyhow!("the ZIP has no folder"))?;

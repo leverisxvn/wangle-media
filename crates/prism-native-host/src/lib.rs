@@ -1,9 +1,9 @@
-//! Wangle.AI Media native messaging host.
+//! Wange Studio native messaging host.
 //!
 //! This crate is both:
 //!
 //! * the `wangle-media-host` binary that browsers start (via native messaging)
-//!   and that relays every extension message to the running Wangle.AI Media app over
+//!   and that relays every extension message to the running Wange Studio app over
 //!   loopback HTTP (`POST http://127.0.0.1:<port>/v1/message`, bearer token), and
 //! * a small library the app core reuses for its one-click "repair browser
 //!   integration" page: [`registration`] (write/remove/inspect the native
@@ -35,7 +35,7 @@ pub mod mcp;
 pub const HOST_NAME: &str = "ai.wangle.media.host";
 
 /// Human readable description written into the host manifest.
-pub const HOST_DESCRIPTION: &str = "Wangle.AI Media browser integration";
+pub const HOST_DESCRIPTION: &str = "Wange Studio browser integration";
 
 /// Stable ID of the unpacked/dev Chromium extension. It is derived from the
 /// public key embedded in `extension/manifest` (`key`), see `extension/README.md`.
@@ -69,7 +69,7 @@ pub fn caller_allowed(caller: Option<&str>, extra: &[String]) -> bool {
         .map(|rest| rest.trim_end_matches('/'))
         .unwrap_or(caller);
     // A Firefox fork that names the caller by its per-profile moz-extension:// origin can't be
-    // checked here; its manifest only allows Wangle.AI Media's ID.
+    // checked here; its manifest only allows Wange Studio's ID.
     caller.starts_with("moz-extension://")
         || id == CHROME_EXTENSION_ID
         || id == FIREFOX_EXTENSION_ID

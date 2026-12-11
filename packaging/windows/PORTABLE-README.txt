@@ -1,4 +1,4 @@
-Wangle.AI Media portable
+Wange Studio portable
 =======================
 
 1. Extract the entire archive into a folder.

@@ -39,7 +39,7 @@ pub enum Invocation {
     },
     /// `mcp`: the MCP server for AI agents (#232).
     Mcp,
-    /// `add`, `list`, ...: Wangle.AI Media from the command line (#232); the command and what follows it.
+    /// `add`, `list`, ...: Wange Studio from the command line (#232); the command and what follows it.
     Command(Vec<String>),
     Help,
     Version,
@@ -52,7 +52,7 @@ pub const COMMANDS: &[&str] = &[
 ];
 
 pub const USAGE: &str = "\
-wangle-media-host — Wangle.AI Media browser integration bridge
+wangle-media-host — Wange Studio browser integration bridge
 
 USAGE (normally started by the browser through native messaging):
   wangle-media-host register   [--browsers all|chrome,edge,...] [--extension-id-chrome <id>]...
@@ -64,7 +64,7 @@ USAGE (normally started by the browser through native messaging):
 Browsers: chrome, chromium, edge, brave, vivaldi, opera, chrome-for-testing, firefox, zen, waterfox, all.
 `status` prints a JSON array of per-browser registration states.
 
-Wangle.AI Media from the command line and for AI agents: `wangle-media-host add <url>`, `list`, `mcp`, ...
+Wange Studio from the command line and for AI agents: `wangle-media-host add <url>`, `list`, `mcp`, ...
 (`wangle-media-host help commands` lists them).";
 
 fn is_subcommand(s: &str) -> bool {
@@ -205,7 +205,7 @@ mod tests {
     #[test]
     fn firefox_invocation_is_host() {
         let inv = classify(&v(&[
-            r"C:\Users\u\AppData\Roaming\Wangle.AI Media\native-messaging\ai.wangle.media.host.firefox.json",
+            r"C:\Users\u\AppData\Roaming\Wange Studio\native-messaging\ai.wangle.media.host.firefox.json",
             "media@wangle.ai",
         ]))
         .unwrap();

@@ -5,11 +5,11 @@ import { fileURLToPath } from "node:url";
 const dir = fileURLToPath(new URL("../", import.meta.url));
 mkdirSync(join(dir, "tray"), { recursive: true });
 
-const wave = "M9 20 18 43 30 26 41 43 51 18";
-const play = "M48 48 L58 54 L48 60Z";
-const mark = (ink, accent) => `<path d="${wave}" fill="none" stroke="${ink}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${play}" fill="${accent}"/>`;
-const light = mark("#6150ca", "#007b91");
-const dark = mark("#dcd2ff", "#67e4ed");
+const wave = "M9 15h10l5 22 8-14 8 14 5-22h10L46 49h-9l-5-10-5 10h-9Z";
+const tab = "M44 10h11v5H43Z";
+const mark = (ink, accent) => `<path d="${wave}" fill="${ink}"/><path d="${tab}" fill="${accent}"/>`;
+const light = mark("#242039", "#6652df");
+const dark = mark("#f6f3ff", "#a390ff");
 
 function write(file, w, h, body) {
   writeFileSync(join(dir, file), `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>\n`);
@@ -25,13 +25,13 @@ write("app-icon-small.svg", 64, 64, tile + '<g transform="translate(4 1) scale(.
 
 for (const [mode, artwork, ink] of [["light", light, "#1f1935"], ["dark", dark, "#f4f0ff"]]) {
   write(`logo-wordmark-${mode}.svg`, 230, 48,
-    `<g transform="translate(3 -2) scale(.75)">${artwork}</g><text x="55" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="${ink}">Wangle.AI Media</text>`);
+    `<g transform="translate(3 -2) scale(.75)">${artwork}</g><text x="55" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="650" fill="${ink}">Wange Studio</text>`);
 }
 
 for (const [state, dot] of [["idle", null], ["downloading", "#48d6c8"], ["paused", "#e9ae52"], ["error", "#ed7896"]]) {
   for (const [variant, color] of [["light", "#1d162c"], ["dark", "#f6f1ff"], ["template", "#000"]]) {
-    const indicator = dot ? `<circle cx="53" cy="53" r="7" fill="${variant === "template" ? color : dot}"/>` : `<path d="${play}" fill="${color}"/>`;
+    const indicator = dot ? `<circle cx="53" cy="53" r="7" fill="${variant === "template" ? color : dot}"/>` : `<path d="${tab}" fill="${color}"/>`;
     write(`tray/tray-${state}-${variant}.svg`, 64, 64,
-      `<path d="${wave}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>${indicator}`);
+      `<path d="${wave}" fill="${color}"/>${indicator}`);
   }
 }

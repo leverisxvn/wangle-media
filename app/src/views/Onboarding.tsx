@@ -52,7 +52,7 @@ export function Onboarding() {
           </button>
         ) : (
           <button type="button" className="btn btn--primary" onClick={finish} data-autofocus>
-            {t("Start using Wangle.AI Media")}
+            {t("Start using Wange Studio")}
           </button>
         )}
       </footer>
@@ -67,7 +67,7 @@ function Welcome() {
       <h1>
         {t("One beam.")} <span className="prism-text">{t("Many rays.")}</span>
       </h1>
-      <p>{t("Wangle.AI Media splits every download into parallel segments, resumes where it stopped and grabs videos from the pages you visit. Three quick steps and you are ready.")}</p>
+      <p>{t("Wange Studio splits every download into parallel segments, resumes where it stopped and grabs videos from the pages you visit. Three quick steps and you are ready.")}</p>
     </div>
   );
 }
@@ -78,7 +78,7 @@ function Browser() {
     <>
       <h2>{t("Connect your browser")}</h2>
       <p className="text-secondary">
-        {t("Add the Wangle.AI Media extension to your browser once — then clicking a download link, or the “{button}” button on a page, sends it straight to Wangle.AI Media. It takes about a minute.", {
+        {t("Add the Wange Studio extension to your browser once — then clicking a download link, or the “{button}” button on a page, sends it straight to Wange Studio. It takes about a minute.", {
           button: "Download video",
         })}
       </p>

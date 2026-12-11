@@ -134,9 +134,9 @@ fn file_dialog_path(path: PathBuf) -> PathBuf {
 }
 
 /// Where the browser loads the extension from when not straight from the app's resources:
-/// * macOS: a folder inside Wangle.AI Media.app can't be picked comfortably in the browser's file dialog;
+/// * macOS: a folder inside Wange Studio.app can't be picked comfortably in the browser's file dialog;
 /// * AppImage: the resources sit under the AppImage's mount point (`/tmp/.mount_XXXXXX`), which
-///   changes on every run, so the browser would lose the extension once Wangle.AI Media restarts.
+///   changes on every run, so the browser would lose the extension once Wange Studio restarts.
 ///
 /// Both keep a copy in the data dir that the app refreshes when an update changes it.
 fn extension_copy_root() -> Option<PathBuf> {
@@ -321,18 +321,18 @@ mod tests {
 
         for (input, expected) in [
             (
-                r"\\?\C:\Wangle.AI Media 日本語\extension\chromium",
-                r"C:\Wangle.AI Media 日本語\extension\chromium",
+                r"\\?\C:\Wange Studio 日本語\extension\chromium",
+                r"C:\Wange Studio 日本語\extension\chromium",
             ),
             (
-                r"\\?\UNC\server\share\Wangle.AI Media\extension\firefox",
-                r"\\server\share\Wangle.AI Media\extension\firefox",
+                r"\\?\UNC\server\share\Wange Studio\extension\firefox",
+                r"\\server\share\Wange Studio\extension\firefox",
             ),
             (
-                r"C:\Wangle.AI Media\extension\chromium",
-                r"C:\Wangle.AI Media\extension\chromium",
+                r"C:\Wange Studio\extension\chromium",
+                r"C:\Wange Studio\extension\chromium",
             ),
-            (r"\\?\Volume{1234}\Wangle.AI Media", r"\\?\Volume{1234}\Wangle.AI Media"),
+            (r"\\?\Volume{1234}\Wange Studio", r"\\?\Volume{1234}\Wange Studio"),
         ] {
             assert_eq!(
                 file_dialog_path(PathBuf::from(input)),
@@ -376,7 +376,7 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let mount = |id: &str| {
             tmp.path()
-                .join(format!(".mount_{id}/usr/lib/Wangle.AI Media/extension/chromium"))
+                .join(format!(".mount_{id}/usr/lib/Wange Studio/extension/chromium"))
         };
         let copy = tmp.path().join("data/extension/chromium");
 

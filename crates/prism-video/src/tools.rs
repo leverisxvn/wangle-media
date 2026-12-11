@@ -61,7 +61,7 @@ impl fmt::Display for Tool {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum ToolSource {
-    /// Downloaded and verified by Wangle.AI Media into the tools directory.
+    /// Downloaded and verified by Wange Studio into the tools directory.
     Managed,
     /// Found on `PATH`.
     System,
@@ -141,7 +141,7 @@ pub enum UpdateOutcome {
         from: Option<String>,
         to: Option<String>,
     },
-    /// yt-dlp comes from PATH or a custom location; Wangle.AI Media does not touch it.
+    /// yt-dlp comes from PATH or a custom location; Wange Studio does not touch it.
     #[serde(rename_all = "camelCase")]
     NotManaged {
         source: ToolSource,
@@ -537,7 +537,7 @@ fn build_http_client(
 ) -> Result<reqwest::Client> {
     let mut b = reqwest::Client::builder()
         .user_agent(concat!(
-            "Wangle.AI Media/",
+            "Wange Studio/",
             env!("CARGO_PKG_VERSION"),
             " (prism-video)"
         ))
@@ -577,7 +577,7 @@ pub(crate) fn checked_redirect(from: &str, location: &str) -> Result<url::Url> {
     Ok(to)
 }
 
-/// The client for Wangle.AI Media's own tools (yt-dlp, deno, ffmpeg): https only, redirects included
+/// The client for Wange Studio's own tools (yt-dlp, deno, ffmpeg): https only, redirects included
 /// (GitHub's to its asset host are https).
 pub(crate) struct Http {
     pub client: reqwest::Client,
@@ -905,7 +905,7 @@ pub(crate) struct YtDlpRelease {
 }
 
 impl YtDlpRelease {
-    /// SHA-256 of the asset Wangle.AI Media installs (what an update compares with the installed one).
+    /// SHA-256 of the asset Wange Studio installs (what an update compares with the installed one).
     pub fn preferred_sha256(&self) -> Option<&str> {
         self.unpacked
             .as_ref()
@@ -1782,7 +1782,7 @@ mod tests {
         assert!(!e.is_builder(), "{e:?}");
     }
 
-    /// Real sources: every redirect Wangle.AI Media follows by hand passes [`checked_redirect`], and the
+    /// Real sources: every redirect Wange Studio follows by hand passes [`checked_redirect`], and the
     /// checksums behind them come over the https-only client (small requests, no tool download).
     #[tokio::test]
     #[ignore]

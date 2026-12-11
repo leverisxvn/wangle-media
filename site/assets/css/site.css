@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Wangle.AI Media — website styles
+   Wange Studio — website styles
    Builds on tokens.css (copied 1:1 from app/src/design/tokens.css).
    All sizes in rem so the whole page scales up on very large screens.
    ========================================================================== */
@@ -427,7 +427,7 @@ section { position: relative; }
   [data-theme="light"] .hero-scrim { background: linear-gradient(180deg, transparent 0%, rgb(243 241 236 / 0.75) 40%); }
 }
 
-/* Wangle.AI Media scene parts */
+/* Wange Studio scene parts */
 .beam-core { stroke: var(--beam); }
 .beam-glow { stroke: var(--beam-glow); }
 .prism-body { fill: url(#prismFill); stroke: url(#prismRim); }
@@ -454,7 +454,7 @@ section { position: relative; }
   background: var(--accent-solid); color: var(--accent-contrast); font-size: 0.75rem; font-weight: 650; letter-spacing: 0.01em;
 }
 .hero-pill .i { width: 0.95rem; height: 0.95rem; }
-/* The big slogan is a <p>; the h1 is the tagline below it (it says what Wangle.AI Media is). */
+/* The big slogan is a <p>; the h1 is the tagline below it (it says what Wange Studio is). */
 .hero .hero-title { font-size: var(--fs-hero); line-height: 0.98; letter-spacing: -0.05em; font-weight: 700; text-wrap: balance; }
 .hero .hero-title .line { display: block; }
 .hero .tagline { margin-top: 1.5rem; font-size: clamp(1.25rem, 2.1vw, 1.7rem); line-height: 1.35; letter-spacing: -0.022em; font-weight: 550; color: var(--text-primary); }
@@ -709,7 +709,7 @@ section { position: relative; }
 .player {
   position: absolute; left: 0; top: 12%; z-index: 0; width: 46%; aspect-ratio: 16/10; border-radius: 0.8rem; overflow: hidden;
   box-shadow: var(--shot-shadow);
-  /* A frame of the "silk" Wangle.AI Media wallpaper, in the theme's own version. */
+  /* A frame of the "silk" Wange Studio wallpaper, in the theme's own version. */
   background: #0b0c13 url("../img/video-player-dark.webp") center / cover no-repeat;
   background-image: image-set(url("../img/video-player-dark.avif") type("image/avif"), url("../img/video-player-dark.webp") type("image/webp"));
 }

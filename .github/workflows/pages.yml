@@ -1,4 +1,4 @@
-name: Wangle.AI Media website
+name: Wange Studio website
 
 on:
   workflow_dispatch:

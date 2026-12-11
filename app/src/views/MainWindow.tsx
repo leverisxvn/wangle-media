@@ -41,14 +41,14 @@ export function MainWindow() {
   const rail = useUi((s) => s.sidebarCollapsed);
 
   useEffect(() => {
-    // Shown after the first paint, unless Wangle.AI Media started in the background (autostart) or
+    // Shown after the first paint, unless Wange Studio started in the background (autostart) or
     // "Start minimized" is on: then it waits in the tray.
     const show = () => requestAnimationFrame(() => requestAnimationFrame(() => void win.show()));
     api.mainWindowStartsVisible().then((visible) => visible !== false && show(), show);
   }, []);
 
   // Settings › General › "Remove downloads whose files were deleted": checked again whenever the
-  // window comes to the front (files are usually deleted while Wangle.AI Media is in the background).
+  // window comes to the front (files are usually deleted while Wange Studio is in the background).
   useEffect(() => {
     let last = 0;
     const check = () => {
@@ -136,7 +136,7 @@ export function MainWindow() {
   );
 }
 
-/** Marks finished downloads whose file was moved or deleted outside Wangle.AI Media (#225): checked soon
+/** Marks finished downloads whose file was moved or deleted outside Wange Studio (#225): checked soon
  * after opening, when the window comes back to the front, and every minute while it's shown. */
 function useMissingFiles() {
   useEffect(() => {

@@ -55,7 +55,7 @@ pub struct EngineConfig {
 impl Default for EngineConfig {
     fn default() -> Self {
         Self {
-            user_agent: format!("Wangle.AI Media/{}", env!("CARGO_PKG_VERSION")),
+            user_agent: format!("Wange Studio/{}", env!("CARGO_PKG_VERSION")),
             max_connections_cap: 32,
             default_connections: 8,
             initial_connections: 4,

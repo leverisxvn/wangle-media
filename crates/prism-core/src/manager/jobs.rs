@@ -1302,7 +1302,7 @@ fn room_to_merge(needed: u64, free: Option<u64>) -> std::result::Result<(), NotE
     }
 }
 
-/// Installs yt-dlp and deno on first use, and Wangle.AI Media's own yt-dlp when the system's is too old for
+/// Installs yt-dlp and deno on first use, and Wange Studio's own yt-dlp when the system's is too old for
 /// YouTube (#43). Offline, an old yt-dlp still works for other sites, so only a tool that is
 /// still missing is an error.
 async fn prepare_video_tools(core: &Core) -> Result<()> {

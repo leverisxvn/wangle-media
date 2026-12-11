@@ -210,7 +210,7 @@ export interface Settings {
     launchAtStartup: boolean;
     startMinimized: boolean;
     closeToTray: boolean;
-    /** No icon in the notification area; starting Wangle.AI Media again brings the window back. */
+    /** No icon in the notification area; starting Wange Studio again brings the window back. */
     hideTrayIcon: boolean;
     showCaptureDialog: boolean;
     skipDialogForCategorized: boolean;
@@ -228,7 +228,7 @@ export interface Settings {
     removeDeletedFiles: boolean;
     /** Finished downloads leave the list after this many days (0 = never, #224). */
     removeFinishedAfterDays?: number;
-    /** macOS: no Dock icon while Wangle.AI Media waits in the menu bar. */
+    /** macOS: no Dock icon while Wange Studio waits in the menu bar. */
     hideDockIcon: boolean;
   };
   appearance: {
@@ -243,13 +243,13 @@ export interface Settings {
     motion: "system" | "full" | "reduced";
     reduceTransparency: boolean;
     windowMaterial: boolean;
-    /** The system's title bar and frame instead of Wangle.AI Media's (#236). */
+    /** The system's title bar and frame instead of Wange Studio's (#236). */
     systemTitleBar?: boolean;
     visibleColumns: string[];
     /** Just the download list: no sidebar, details pane or tips. */
     compactView: boolean;
     showCategories: boolean;
-    /** The list Wangle.AI Media opens on (#213). */
+    /** The list Wange Studio opens on (#213). */
     startView?: "all" | "unfinished";
     /** Toolbar buttons hidden in Settings › Appearance (ids from `TOOLBAR_TOOLS`). */
     hiddenTools?: string[];
@@ -270,7 +270,7 @@ export interface Settings {
     speedLimiterEnabled: boolean;
     /** Limits offered by the status bar's Limit menu, fastest first. */
     speedPresets?: number[];
-    /** Start again what was running when Wangle.AI Media closed (#213). */
+    /** Start again what was running when Wange Studio closed (#213). */
     continueOnStart?: boolean;
     /** Folders downloads were saved to lately, newest first (#212). */
     recentDirs?: string[];
@@ -305,7 +305,7 @@ export interface Settings {
     minSizeKb: number;
     bypassKey: "alt" | "ctrl" | "shift" | "none";
     videoButton: boolean;
-    /** The extension's button on videos: the "Download" pill or a small round Wangle.AI Media icon (#215). */
+    /** The extension's button on videos: the "Download" pill or a small round Wange Studio icon (#215). */
     videoButtonStyle?: "full" | "compact";
     videoMinDurationSecs: number;
   };
@@ -317,13 +317,13 @@ export interface Settings {
     volume: number;
     /** "classic", a built-in complete-<id>, or "custom" for customComplete. */
     completeSound: string;
-    /** Sound files of one's own ("" = Wangle.AI Media's sound). */
+    /** Sound files of one's own ("" = Wange Studio's sound). */
     customComplete: string;
     customFailed: string;
     customQueue: string;
   };
   clipboard: { monitor: boolean; ask: boolean };
-  /** AI agents (MCP) and scripts may control Wangle.AI Media (#232); missing in settings from before 1.3.0. */
+  /** AI agents (MCP) and scripts may control Wange Studio (#232); missing in settings from before 1.3.0. */
   automation?: { enabled: boolean };
   grabber: { defaultDepth: number; maxPages: number; concurrentRequests: number; respectRobots: boolean };
   antivirus: {
@@ -338,7 +338,7 @@ export interface Settings {
     ffmpegPath: string;
     autoUpdate: boolean;
     preferredHeight: number;
-    /** "av1", "vp9", "h264", or "" for Wangle.AI Media's usual order (#152). */
+    /** "av1", "vp9", "h264", or "" for Wange Studio's usual order (#152). */
     preferredCodec?: string;
     container: string;
     audioFormat: string;
@@ -399,7 +399,7 @@ export interface ZipFile {
   /** Unpacked size. */
   size: number;
   encrypted: boolean;
-  /** Wangle.AI Media can download just this file (stored or deflated, not encrypted). */
+  /** Wange Studio can download just this file (stored or deflated, not encrypted). */
   extractable: boolean;
 }
 

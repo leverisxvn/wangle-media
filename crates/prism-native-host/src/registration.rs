@@ -908,7 +908,7 @@ mod tests {
     #[test]
     fn manifests() {
         let host = PathBuf::from(if cfg!(windows) {
-            r"C:\Wangle.AI Media\wangle-media-host.exe"
+            r"C:\Wange Studio\wangle-media-host.exe"
         } else {
             "/opt/prism/wangle-media-host"
         });

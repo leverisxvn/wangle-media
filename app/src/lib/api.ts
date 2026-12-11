@@ -221,7 +221,7 @@ export const api = {
   startFilesDrag: (ids: string[]) => invoke<void>("start_files_drag", { ids }),
   /** Shows a file selected in its folder. */
   openPath: (path: string) => invoke<void>("open_path", { path }),
-  /** A newer Wangle.AI Media release, or null when up to date. */
+  /** A newer Wange Studio release, or null when up to date. */
   checkUpdate: () => invoke<UpdateInfo | null>("check_update"),
   /** Downloads, installs and restarts into the update (progress: `update-progress` events). */
   installUpdate: () => invoke<void>("install_update"),

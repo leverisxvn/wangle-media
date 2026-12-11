@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-accent="prism">
 <head>
 <meta charset="utf-8">
-<title>Wangle.AI Media — Settings</title>
+<title>Wange Studio — Settings</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="../app/src/design/fonts.css">
 <link rel="stylesheet" href="../app/src/design/tokens.css">
@@ -74,7 +74,7 @@
       <div class="stop drag-region"><div class="caption"><button class="caption__btn">{{w:minimize}}</button><button class="caption__btn caption__btn--close">{{w:close}}</button></div></div>
       <div class="sbody">
         <h1>Appearance</h1>
-        <p class="lead">Changes apply instantly. Wangle.AI Media follows your system theme unless you pick one.</p>
+        <p class="lead">Changes apply instantly. Wange Studio follows your system theme unless you pick one.</p>
 
         <div class="group"><div class="group__t">Theme</div>
           <div class="card themes">
@@ -105,7 +105,7 @@
           </div>
         </div>
         <div class="group"><div class="group__t">Typography</div>
-          <div class="card"><div class="srow"><div class="txt"><div class="t1">Interface font</div><div class="t2">Inter is bundled with Wangle.AI Media; numbers always use tabular figures so columns never jitter</div></div><div class="segmented segmented--sm"><span class="segmented__item" aria-selected="true">Inter</span><span class="segmented__item">System</span></div></div></div>
+          <div class="card"><div class="srow"><div class="txt"><div class="t1">Interface font</div><div class="t2">Inter is bundled with Wange Studio; numbers always use tabular figures so columns never jitter</div></div><div class="segmented segmented--sm"><span class="segmented__item" aria-selected="true">Inter</span><span class="segmented__item">System</span></div></div></div>
         </div>
       </div>
     </section>
@@ -113,12 +113,12 @@
 </div>
 <script>
   var navItems = [["settings", "General"], ["sun", "Appearance", 1], ["download", "Downloads"], ["globe", "Connection"], ["speed-limiter", "Speed & queues"], ["all", "Categories"], 0,
-    ["browser", "Browser integration"], ["video", "Video & streams"], ["scheduler", "Scheduler"], ["bell", "Notifications"], ["shield", "Security & antivirus"], ["proxy", "Proxy"], 0, ["options", "Advanced"], ["info", "About Wangle.AI Media"]];
+    ["browser", "Browser integration"], ["video", "Video & streams"], ["scheduler", "Scheduler"], ["bell", "Notifications"], ["shield", "Security & antivirus"], ["proxy", "Proxy"], 0, ["options", "Advanced"], ["info", "About Wange Studio"]];
   document.getElementById("nav").innerHTML = navItems.map(function (n) {
     return n === 0 ? '<div class="grp"></div>' : '<div class="side-item"' + (n[2] ? ' aria-current="true"' : "") + ">" + icon(n[0], 16) + '<span class="side-item__label">' + n[1] + "</span></div>";
   }).join("");
   var light = document.documentElement.dataset.theme === "light";
-  var acc = [["Wangle.AI Media", light ? "#5653ea" : "#6461f2", 1], ["Cyan", light ? "#0b7fa0" : "#36c5e6"], ["Emerald", light ? "#087f53" : "#2fc489"], ["Amber", light ? "#a86200" : "#f2b54a"], ["Rose", light ? "#cf3760" : "#d03a64"], ["Graphite", light ? "#1f2229" : "#e6e8ee"]];
+  var acc = [["Wange Studio", light ? "#5653ea" : "#6461f2", 1], ["Cyan", light ? "#0b7fa0" : "#36c5e6"], ["Emerald", light ? "#087f53" : "#2fc489"], ["Amber", light ? "#a86200" : "#f2b54a"], ["Rose", light ? "#cf3760" : "#d03a64"], ["Graphite", light ? "#1f2229" : "#e6e8ee"]];
   document.getElementById("accents").innerHTML = acc.map(function (a) { return '<div class="sw' + (a[2] ? " on" : "") + '" style="--c:' + a[1] + '"><b>' + (a[2] ? icon("check", 16, "", 2.5) : "") + "</b>" + a[0] + "</div>"; }).join("") +
     '<div style="margin-left:auto;align-self:center;max-width:260px;font-size:12px;color:var(--text-tertiary)">Accent tints selection, focus rings, progress and the window’s ambient light. Status colours never change.</div>';
   document.body.innerHTML = document.body.innerHTML.replace(/\{\{(\w):([\w-]+)\}\}/g, function (_, k, n) { return k === "s" ? icon(n, 15) : icon(n, 16, "", n === "close" ? 1.4 : 1.25); });

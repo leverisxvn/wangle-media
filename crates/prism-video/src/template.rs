@@ -60,7 +60,7 @@ pub fn sanitize_component(s: &str) -> String {
 }
 
 /// The value of a template field (yt-dlp's `-J` names) for this video; `None` when the video
-/// has none (or an empty one), or when the field isn't one Wangle.AI Media knows.
+/// has none (or an empty one), or when the field isn't one Wange Studio knows.
 pub fn field_value(info: &VideoInfo, name: &str, ext: &str) -> Option<String> {
     let value = match name {
         "title" | "fulltitle" => Some(info.title.clone()),
@@ -140,7 +140,7 @@ pub fn render_template(template: &str, info: &VideoInfo, ext: &str) -> PathBuf {
     path
 }
 
-/// The name Wangle.AI Media gives a video (without its extension) from the name template in Settings ›
+/// The name Wange Studio gives a video (without its extension) from the name template in Settings ›
 /// Video (#145). Unlike yt-dlp, which writes `NA`, a field the video doesn't have is left out
 /// together with what only separated it: `%(artist)s - %(title)s` without an artist is the
 /// title, `%(title)s [%(id)s]` without an id drops the brackets, `%(artist)s - %(album)s -
@@ -421,7 +421,7 @@ struct Conversion {
     kind: char,
 }
 
-/// Conversion types yt-dlp accepts (the ones Wangle.AI Media doesn't format show the value as it is).
+/// Conversion types yt-dlp accepts (the ones Wange Studio doesn't format show the value as it is).
 const CONVERSION_TYPES: &str = "diouxXeEfFgGcrsaBjhlqDSU";
 
 impl Conversion {

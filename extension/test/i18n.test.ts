@@ -15,7 +15,7 @@ describe('extension translations', () => {
   });
 
   it('substitutes values in the English fallback', () => {
-    expect(t('sentMany', '3')).toBe('Sent 3 items to Wangle.AI Media');
+    expect(t('sentMany', '3')).toBe('Sent 3 items to Wange Studio');
     expect(t('captureMimeTypesHint', ['/', '-', '*'])).toBe('One per line. Entries ending in /, - or * are prefixes.');
   });
 });

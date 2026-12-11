@@ -22,8 +22,8 @@ function wantsWebMenu(target: EventTarget | null): boolean {
   return !!sel && !sel.isCollapsed && sel.toString().trim() !== "" && sel.containsNode(target, true);
 }
 
-// The webview's own menu (Back, Refresh, Save as, Print…) is not Wangle.AI Media's: every window keeps it
-// only where it helps (#62). Wangle.AI Media's own menus (list rows, sidebar) open from their elements.
+// The webview's own menu (Back, Refresh, Save as, Print…) is not Wange Studio's: every window keeps it
+// only where it helps (#62). Wange Studio's own menus (list rows, sidebar) open from their elements.
 // Dev builds: Shift + right-click still opens it, for Inspect.
 window.addEventListener("contextmenu", (e) => {
   if (import.meta.env.DEV && e.shiftKey) return;

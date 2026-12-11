@@ -282,7 +282,7 @@ export function playSound(kind: string, completeSound?: string) {
   const custom = customSoundFile(s.sounds, kind, complete);
   if (!custom) return builtIn();
   // A file of one's own (#67): read through the app (the window can't open local files), and
-  // Wangle.AI Media's sound when it can't be read or played.
+  // Wange Studio's sound when it can't be read or played.
   const src = (customCache[custom] ??= api.readSoundFile(custom).then((b) => URL.createObjectURL(new Blob([b]))));
   src.then(
     (url) => {

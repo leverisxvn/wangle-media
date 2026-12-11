@@ -7,7 +7,7 @@
         "name": "Jan Sechovec (FortoGraphy)",
         "email": "prismdownloads541@gmail.com",
         "phone": "",
-        "description": "Student from the Czech Republic and the author and maintainer of Wangle.AI Media, a free, open-source download manager. I build and maintain it in my free time, with help from the community and from AI tools (Claude Code).",
+        "description": "Student from the Czech Republic and the author and maintainer of Wange Studio, a free, open-source download manager. I build and maintain it in my free time, with help from the community and from AI tools (Claude Code).",
         "webpageUrl": {
             "url": "https://prismdl.site/"
         }
@@ -15,8 +15,8 @@
     "projects": [
         {
             "guid": "prism-download-manager",
-            "name": "Wangle.AI Media",
-            "description": "Wangle.AI Media is a free, open-source download manager for Windows, macOS and Linux, released in October 2026. It splits each download across up to 32 connections, resumes after crashes and power cuts, verifies checksums, handles torrents and magnet links, downloads videos (via a managed yt-dlp) and AI models from Hugging Face, and works with Chrome, Edge and Firefox through its browser extension. It collects no telemetry. Written in Rust and TypeScript (Tauri), MIT-licensed, with 3,000+ GitHub stars, 85,000+ downloads and 40+ community pull requests.",
+            "name": "Wange Studio",
+            "description": "Wange Studio is a free, open-source download manager for Windows, macOS and Linux, released in October 2026. It splits each download across up to 32 connections, resumes after crashes and power cuts, verifies checksums, handles torrents and magnet links, downloads videos (via a managed yt-dlp) and AI models from Hugging Face, and works with Chrome, Edge and Firefox through its browser extension. It collects no telemetry. Written in Rust and TypeScript (Tauri), MIT-licensed, with 3,000+ GitHub stars, 85,000+ downloads and 40+ community pull requests.",
             "webpageUrl": {
                 "url": "https://prismdl.site/"
             },
@@ -55,7 +55,7 @@
                 "guid": "maintenance",
                 "status": "active",
                 "name": "Maintenance and development",
-                "description": "Part-time work on Wangle.AI Media: fixing reported bugs, reviewing community pull requests, security fixes, keeping yt-dlp/ffmpeg integration and browser extensions up to date, and new releases for Windows, macOS and Linux.",
+                "description": "Part-time work on Wange Studio: fixing reported bugs, reviewing community pull requests, security fixes, keeping yt-dlp/ffmpeg integration and browser extensions up to date, and new releases for Windows, macOS and Linux.",
                 "amount": 12000,
                 "currency": "USD",
                 "frequency": "yearly",
@@ -78,7 +78,7 @@
             {
                 "guid": "goodwill",
                 "status": "active",
-                "name": "Support Wangle.AI Media",
+                "name": "Support Wange Studio",
                 "description": "Any amount, one-time or recurring, to show your support for the project.",
                 "amount": 0,
                 "currency": "USD",

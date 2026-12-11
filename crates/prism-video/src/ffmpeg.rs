@@ -273,7 +273,7 @@ fn s(v: impl Into<String>) -> String {
     v.into()
 }
 
-/// Muxer options for every MP4/M4A/MOV file Wangle.AI Media writes. ffmpeg 9.1 stopped defaulting the
+/// Muxer options for every MP4/M4A/MOV file Wange Studio writes. ffmpeg 9.1 stopped defaulting the
 /// movie timescale to 1000; on a long file the auto value makes 64-bit edit lists, which
 /// Apple's players truncate (audio stops after ~5 min, #241). An ffmpeg older than 5.0 doesn't
 /// know the option (and writes 1000 by itself): [`run_ffmpeg`] leaves it out there.

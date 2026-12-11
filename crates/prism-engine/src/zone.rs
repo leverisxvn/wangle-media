@@ -2,7 +2,7 @@
 //!
 //! Browsers write a `Zone.Identifier` alternate data stream next to every file they download, and
 //! Windows reads it to decide whether SmartScreen checks the file, whether Office opens it in
-//! Protected View and whether an archive tool passes the mark on to what it extracts. A file Wangle.AI Media
+//! Protected View and whether an archive tool passes the mark on to what it extracts. A file Wange Studio
 //! downloaded had no such stream, so a downloaded installer ran without any of those checks.
 //!
 //! The stream is written directly, the way Firefox does, instead of through

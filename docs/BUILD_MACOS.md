@@ -1,4 +1,4 @@
-# Build Wangle.AI Media on macOS
+# Build Wange Studio on macOS
 
 Install Xcode command-line tools, Node.js 24 and a stable Rust toolchain on a Mac. Run the following commands at the repository root.
 

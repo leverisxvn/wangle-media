@@ -1,4 +1,4 @@
-//! Wangle.AI Media application core.
+//! Wange Studio application core.
 //!
 //! Everything the app does that is not UI: persistence, the download manager,
 //! queues and scheduling, categories, browser IPC, the site grabber, clipboard

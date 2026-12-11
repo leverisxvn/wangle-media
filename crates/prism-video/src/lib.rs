@@ -1,6 +1,6 @@
 //! # prism-video
 //!
-//! Video backend for Wangle.AI Media: a clean abstraction over **yt-dlp + ffmpeg (+ deno)**.
+//! Video backend for Wange Studio: a clean abstraction over **yt-dlp + ffmpeg (+ deno)**.
 //!
 //! * [`VideoService::ensure_tools`] / [`VideoService::update_ytdlp`] — managed, SHA-256
 //!   verified tool installs (see [`tools`]).
@@ -141,10 +141,10 @@ impl VideoService {
         tools::version_knows_js_runtimes(v.as_deref())
     }
 
-    /// A yt-dlp from the system that Wangle.AI Media installs its own copy in place of: one too old for
+    /// A yt-dlp from the system that Wange Studio installs its own copy in place of: one too old for
     /// YouTube (#43), or one that doesn't run at all (#193: Arch's package, broken by a Python
     /// update, crashed with "<no Python frame>"; Settings showed it as "unknown version", and
-    /// "Install / repair tools" left it in use). Wangle.AI Media's own copy is found first once it's there.
+    /// "Install / repair tools" left it in use). Wange Studio's own copy is found first once it's there.
     async fn system_ytdlp_unusable(&self, ytdlp: &Path) -> bool {
         self.inner
             .versions
@@ -154,7 +154,7 @@ impl VideoService {
             || !self.ytdlp_knows_js_runtimes(ytdlp).await
     }
 
-    /// Finds out the version of a yt-dlp that isn't Wangle.AI Media's own (Wangle.AI Media's is always current), so
+    /// Finds out the version of a yt-dlp that isn't Wange Studio's own (Wange Studio's is always current), so
     /// that an old one gets no `--js-runtimes` (see [`Self::tool_paths`]). Asked once per file.
     async fn learn_ytdlp_version(&self) {
         let (path, source, _) = tools::resolve(Tool::YtDlp, &self.inner.tools_dir, &self.options());
@@ -259,7 +259,7 @@ impl VideoService {
         let http = self.http()?;
         let mut errors = Vec::new();
 
-        // Wangle.AI Media's own yt-dlp when there is none, or when the system's is too old for YouTube or
+        // Wange Studio's own yt-dlp when there is none, or when the system's is too old for YouTube or
         // doesn't run (#193). It then takes the system's place.
         let need_ytdlp = match tools::resolve(Tool::YtDlp, &d, &o) {
             (None, ..) => true,

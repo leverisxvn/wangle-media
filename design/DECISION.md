@@ -17,7 +17,7 @@
    the chrome that floats (sidebar over the ambient light, the status bar over the scrolling list,
    dialogs, menus, the mini window) — and keeps the data on a calm obsidian sheet. B is the most
    beautiful screenshot but the glass is everywhere, so it stops signalling hierarchy and the list
-   competes with the wallpaper. C is a superb tool but has almost no glass, so it doesn't feel like Wangle.AI Media.
+   competes with the wallpaper. C is a superb tool but has almost no glass, so it doesn't feel like Wange Studio.
 2. **Information density without noise.** The two-line row (file name / host · type) plus a progress
    cell that carries status text means we show *more* useful information than a 10-column IDM grid
    with fewer columns. Compact mode (30 px, inline progress, mono numbers) gives power users C's density

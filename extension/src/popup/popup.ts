@@ -105,7 +105,7 @@ function render(): void {
   app.innerHTML = `
     <header class="top">
       <span class="tile">${prismMark(24)}</span>
-      <div class="brand"><b>Wangle.AI Media</b><span class="muted">${t('downloadManager')}</span></div>
+      <div class="brand"><b>Wange Studio</b><span class="muted">${t('downloadManager')}</span></div>
       ${chip(connection)}
     </header>
     ${alertCard(connection)}

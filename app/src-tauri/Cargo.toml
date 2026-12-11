@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Wangle.AI Media"
+description = "Wange Studio"
 default-run = "wangle-media"
 
 [[bin]]

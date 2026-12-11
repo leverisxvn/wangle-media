@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Wangle.AI Media download engine: dynamic multi-segment HTTP(S)/FTP(S) downloads, HLS/DASH, resume, rate limiting."
+description = "Wange Studio download engine: dynamic multi-segment HTTP(S)/FTP(S) downloads, HLS/DASH, resume, rate limiting."
 
 [features]
 default = []

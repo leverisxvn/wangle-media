@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "BitTorrent / magnet support for Wangle.AI Media (librqbit wrapper)."
+description = "BitTorrent / magnet support for Wange Studio (librqbit wrapper)."
 
 [dependencies]
 librqbit = { version = "9", default-features = false, features = ["default-tls"] }

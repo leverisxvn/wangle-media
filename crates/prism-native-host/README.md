@@ -1,8 +1,8 @@
 # prism-native-host
 
 Tiny Rust binary (≈1 MB, starts and answers in a few ms) that browsers start through
-**native messaging** (`ai.wangle.media.host`). It relays every message from the Wangle.AI Media extension
-to the running Wangle.AI Media app over loopback HTTP and writes the app's reply back.
+**native messaging** (`ai.wangle.media.host`). It relays every message from the Wange Studio extension
+to the running Wange Studio app over loopback HTTP and writes the app's reply back.
 
 The crate is also a **library** the app core reuses (`default-features = false` drops the
 HTTP client):
@@ -33,8 +33,8 @@ App data dir:
 
 | OS | Path |
 |---|---|
-| Windows | `%APPDATA%\Wangle.AI Media` |
-| macOS | `~/Library/Application Support/Wangle.AI Media` |
+| Windows | `%APPDATA%\Wange Studio` |
+| macOS | `~/Library/Application Support/Wange Studio` |
 | Linux / other Unix | `$XDG_DATA_HOME/prism` (if set and absolute), else `~/.local/share/prism` |
 | any | **`WANGLE_MEDIA_DATA_DIR`** env var overrides all of the above (tests, portable/dev setups) |
 
@@ -73,7 +73,7 @@ for `ipc.json` + a successful `GET /v1/health` (with the proof when `challenge` 
 with the token) for up to **8 s**. Only one launch happens at a
 time. App executable resolution order: env **`WANGLE_MEDIA_APP_PATH`** → the path in
 **`<data dir>/app-path`** (if the file and its target exist) → **`prism(.exe)` next to the
-host binary** (on macOS the host sits in `Wangle.AI Media.app/Contents/MacOS/` next to `prism`).
+host binary** (on macOS the host sits in `Wange Studio.app/Contents/MacOS/` next to `prism`).
 
 `--background` contract for the app: start without showing a window (tray only), be
 single-instance (forward to the running instance), start the IPC server, write `ipc.json`,

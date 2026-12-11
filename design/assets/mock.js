@@ -1,4 +1,4 @@
-// Shared fake data + formatting helpers for the Wangle.AI Media mockups.
+// Shared fake data + formatting helpers for the Wange Studio mockups.
 (function () {
   var GB = 1024 * 1024 * 1024, MB = 1024 * 1024, KB = 1024;
 
@@ -19,7 +19,7 @@
     { name: "Northern Lights over Lofoten — 4K HDR.mp4", kind: "video", size: 2.14 * GB, done: 0.382, status: "downloading", speed: 9.6 * MB, conns: 8, host: "vimeo.com", added: "Today 13:55", thumb: "aurora", dur: "12:41", res: "2160p HDR", queue: "Main" },
     { name: "ubuntu-24.04.1-desktop-amd64.iso", kind: "disk", size: 5.83 * GB, done: 0.624, status: "downloading", speed: 18.4 * MB, conns: 12, host: "releases.ubuntu.com", added: "Today 13:41", queue: "Main", selected: true },
     { name: "LibreOffice_25.2.1_Win_x86-64.msi", kind: "program", size: 352 * MB, done: 0.881, status: "downloading", speed: 6.1 * MB, conns: 8, host: "download.documentfoundation.org", added: "Today 13:40", queue: "Main" },
-    { name: "Product Demo — Wangle.AI Media 1.0 [1080p].mp4", kind: "video", size: 486 * MB, done: 1, status: "merging", speed: 0, conns: 0, host: "youtube.com", added: "Today 13:38", thumb: "demo", dur: "3:12", res: "1080p60" },
+    { name: "Product Demo — Wange Studio 1.0 [1080p].mp4", kind: "video", size: 486 * MB, done: 1, status: "merging", speed: 0, conns: 0, host: "youtube.com", added: "Today 13:38", thumb: "demo", dur: "3:12", res: "1080p60" },
     { name: "linux-6.11.4.tar.xz", kind: "archive", size: 141 * MB, done: 1, status: "verifying", speed: 0, conns: 0, host: "cdn.kernel.org", added: "Today 13:30" },
     { name: "Lecture 07 — Distributed Consensus.mkv", kind: "video", size: 1.21 * GB, done: 0.713, status: "paused", speed: 0, conns: 0, host: "media.university.edu", added: "Today 11:12", thumb: "lecture", dur: "1:24:05", res: "1080p" },
     { name: "game-patch-1.4.2-full.pak", kind: "other", size: 3.4 * GB, done: 0.27, status: "waiting", speed: 0, conns: 0, host: "patch-cdn.example.net", added: "Today 10:58", note: "Connection reset · retrying in 12 s" },

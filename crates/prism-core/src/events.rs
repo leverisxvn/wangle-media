@@ -152,13 +152,13 @@ pub enum CoreEvent {
         title: String,
         body: String,
     },
-    /// A browser download Wangle.AI Media didn't take over: the site lets only a browser download it (a
+    /// A browser download Wange Studio didn't take over: the site lets only a browser download it (a
     /// bot check), so the browser keeps downloading it.
     LeftToBrowser {
         host: String,
     },
     /// Show a torrent in the "Add torrent" window: a magnet link, or the path of a `.torrent`
-    /// file Wangle.AI Media fetched from a link (#20).
+    /// file Wange Studio fetched from a link (#20).
     OpenTorrent {
         source: String,
     },

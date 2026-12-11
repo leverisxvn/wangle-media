@@ -47,7 +47,7 @@ export const VIDEO_BUTTON_CSS = `
 .pill[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .pill.done { border-color: rgba(79,224,163,.55); }
 .pill.err { border-color: rgba(255,107,139,.6); }
-.prism-mark { display: block; filter: drop-shadow(0 0 6px rgba(150,170,255,.35)); }
+.prism-mark { display: block; border-radius: 23%; }
 .menu {
   position: absolute; left: var(--menu-x); top: calc(100% + 6px);
   width: var(--menu-width); max-height: var(--menu-height); overflow: auto;
@@ -78,7 +78,7 @@ export const VIDEO_BUTTON_CSS = `
 .empty, .loading { padding: 14px 10px; color: rgba(243,245,251,.65); display: flex; align-items: center; gap: 10px; }
 .spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.18); border-top-color: #b8c3ff; animation: r .7s linear infinite; }
 @keyframes r { to { transform: rotate(360deg); } }
-/* Compact (#215): a small round Wangle.AI Media button; its close button shows on hover, as a badge. */
+/* Compact (#215): a small round Wange Studio button; its close button shows on hover, as a badge. */
 .wrap.compact .controls { position: relative; }
 .wrap.compact .pill { width: 34px; height: 34px; padding: 0; gap: 0; justify-content: center; }
 .wrap.compact .pill .label, .wrap.compact .pill .chev { display: none; }

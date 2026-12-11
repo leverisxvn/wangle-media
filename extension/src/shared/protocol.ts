@@ -31,7 +31,7 @@ export interface CaptureSettings {
   bypassKey: BypassKey;
   /** Show the floating "Download this video" button. */
   showVideoButton: boolean;
-  /** `full`: the "Download" pill; `compact`: a small round Wangle.AI Media button (#215). */
+  /** `full`: the "Download" pill; `compact`: a small round Wange Studio button (#215). */
   videoButtonStyle: VideoButtonStyle;
   /** Hosts whose pages are resolved by the app (`probeVideo`, yt-dlp) instead of sniffed streams. */
   videoSites: string[];

@@ -1,13 +1,13 @@
-// Drive the REAL Wangle.AI Media desktop app through the WebView2 DevTools protocol.
+// Drive the REAL Wange Studio desktop app through the WebView2 DevTools protocol.
 //
-// Wangle.AI Media is launched with WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port,
-// then Playwright attaches over CDP. Every Wangle.AI Media window (main, capture dialog, details…)
+// Wange Studio is launched with WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port,
+// then Playwright attaches over CDP. Every Wange Studio window (main, capture dialog, details…)
 // is a page in the same WebView2 browser, so the test can click through real flows and
 // take screenshots of the actual app. Windows only (WebView2).
 //
 //   node scripts/app-cdp.mjs <command> [args]
 //     launch <wangle-media.exe> <dataDir> [port]   start the app (background) with remote debugging
-//     pages [port]                          list open Wangle.AI Media windows
+//     pages [port]                          list open Wange Studio windows
 //     shot <urlPart> <file> [port]          screenshot a window
 //     eval <urlPart> <js> [port]            run JS in a window, print the JSON result
 //     click <urlPart> <text> [port]         click the first visible element with this text / aria-label

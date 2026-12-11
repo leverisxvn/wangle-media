@@ -36,7 +36,7 @@ pub struct ZipFile {
     pub size: u64,
     /// Protected with a password.
     pub encrypted: bool,
-    /// Wangle.AI Media can download just this file (stored or deflated, not encrypted).
+    /// Wange Studio can download just this file (stored or deflated, not encrypted).
     pub extractable: bool,
 }
 
@@ -48,7 +48,7 @@ pub enum PeekProblem {
     NotZip,
     /// A split archive, its list spread over the parts.
     Split,
-    /// More files than Wangle.AI Media lists.
+    /// More files than Wange Studio lists.
     TooBig,
     /// The server wants a sign-in, a browser session or a fresh link.
     Protected,
@@ -62,7 +62,7 @@ pub enum PeekProblem {
     Disk,
     /// The antivirus found a threat in the file (it isn't kept).
     Threat,
-    /// Encrypted, or packed in a way Wangle.AI Media doesn't unpack.
+    /// Encrypted, or packed in a way Wange Studio doesn't unpack.
     Unsupported,
     /// Stopped, or the window went away.
     Cancelled,

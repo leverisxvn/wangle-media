@@ -454,7 +454,7 @@ fn templates_and_sanitizing() {
             &v,
             "mp4"
         ),
-        PathBuf::from("Wangle.AI Media Test Channel").join("20260901 - NA 100%.mp4")
+        PathBuf::from("Wange Studio Test Channel").join("20260901 - NA 100%.mp4")
     );
     assert_eq!(
         render_template("../%(id)s.%(ext)s", &v, "mp4"),
@@ -589,7 +589,7 @@ fn a_part_is_cut_to_the_video() {
     assert!(!ytdlp_args(&live, c, &part(10.0, 20.0)).contains("--download-sections"));
 }
 
-/// GHSA-p4jr-mgjh-7vfr: the cookies of the page Wangle.AI Media was given (`referer`) go with the video
+/// GHSA-p4jr-mgjh-7vfr: the cookies of the page Wange Studio was given (`referer`) go with the video
 /// only while it is on that page's site. When yt-dlp went on from the page to another site's
 /// (an embedded player), they'd be written out as that site's cookies.
 #[test]

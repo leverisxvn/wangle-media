@@ -163,7 +163,7 @@ button.input:focus-visible { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3p
 
 /* ---- secondary window frame -------------------------------------------------- */
 /* With the system's title bar (#236) its frame has the corners and the caption buttons. The
-   mini window and the drop zone keep Wangle.AI Media's frame. */
+   mini window and the drop zone keep Wange Studio's frame. */
 html.system-frame:not([data-window="mini"], [data-window="dropzone"]) .caption { display: none; }
 html.system-frame:not([data-window="mini"], [data-window="dropzone"]) .wframe { border-radius: 0; }
 .wframe {

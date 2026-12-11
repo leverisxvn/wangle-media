@@ -32,14 +32,14 @@ impl Core {
             .and_then(Value::as_str)
             .unwrap_or("")
             .to_string();
-        let app = json!({"name": "Wangle.AI Media", "version": crate::APP_VERSION});
+        let app = json!({"name": "Wange Studio", "version": crate::APP_VERSION});
         let enabled = self.settings().automation.enabled;
         if ty == "info" {
             return json!({"ok": true, "app": app, "enabled": enabled});
         }
         if !enabled {
             return json!({"ok": false, "error": {"code": "disabled", "message":
-                "Wangle.AI Media doesn't let agents and scripts control it: turn it on in Wangle.AI Media › Settings › MCP & CLI."}});
+                "Wange Studio doesn't let agents and scripts control it: turn it on in Wange Studio › Settings › MCP & CLI."}});
         }
         tracing::info!("agent/command line: {ty}");
         let reply = match ty.as_str() {
@@ -304,7 +304,7 @@ impl Core {
             return Err(fail(
                 "unsupported",
                 format!(
-                    "{url} is a playlist: give the address of one of its videos, or download it in Wangle.AI Media's Download video window"
+                    "{url} is a playlist: give the address of one of its videos, or download it in Wange Studio's Download video window"
                 ),
             ));
         }

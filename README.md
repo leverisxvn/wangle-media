@@ -1,4 +1,4 @@
-# Wangle.AI Media
+# Wange Studio
 
 Desktop workspace for batch downloads, browser video capture, and short-form video production. Reup Studio offers source playback, crop and trim controls, Facebook Reels and YouTube Shorts previews, editable Hook and CTA banners, and a persistent export queue.
 

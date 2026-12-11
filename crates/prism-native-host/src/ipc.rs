@@ -251,7 +251,7 @@ impl AppClient {
                 .is_some_and(|p| constant_time_eq(p.as_bytes(), expected.as_bytes()));
         if !proven {
             log_info!(
-                "the program on port {} did not prove it is Wangle.AI Media; ipc.json is stale",
+                "the program on port {} did not prove it is Wange Studio; ipc.json is stale",
                 info.port
             );
         }
@@ -283,7 +283,7 @@ impl AppClient {
             let attempt = match &info {
                 // Nothing goes to a server that hasn't shown it is the app (see `healthy`).
                 Some(i) if i.challenge && !self.healthy(i, PROOF_TIMEOUT) => {
-                    Attempt::NotRunning("the app's port is not answered by Wangle.AI Media".into())
+                    Attempt::NotRunning("the app's port is not answered by Wange Studio".into())
                 }
                 Some(i) => self.post(i, route, body, timeout),
                 None => Attempt::NotRunning("ipc.json not found".into()),
@@ -309,7 +309,7 @@ impl AppClient {
                     if !allow_launch {
                         return Err((
                             codes::APP_NOT_RUNNING,
-                            format!("Wangle.AI Media is not running ({why})"),
+                            format!("Wange Studio is not running ({why})"),
                         ));
                     }
                     if launched {
@@ -340,7 +340,7 @@ impl AppClient {
             log_error!("launching {} failed: {e}", self.app_exe.display());
             (
                 codes::APP_UNREACHABLE,
-                format!("could not start Wangle.AI Media ({}): {e}", self.app_exe.display()),
+                format!("could not start Wange Studio ({}): {e}", self.app_exe.display()),
             )
         })?;
         log_info!("launched {} --background", self.app_exe.display());
@@ -358,7 +358,7 @@ impl AppClient {
         }
         Err((
             codes::APP_UNREACHABLE,
-            format!("Wangle.AI Media did not start within {} s", LAUNCH_WAIT.as_secs()),
+            format!("Wange Studio did not start within {} s", LAUNCH_WAIT.as_secs()),
         ))
     }
 }

@@ -361,7 +361,7 @@ fn answers_for(args: &[&str], extra_ids: Option<&str>) -> bool {
 #[test]
 fn only_prisms_extension_is_served() {
     // GHSA-v59w-jfj8-7pf6: an extension with the old Firefox ID (someone else's on Firefox
-    // Add-ons) was let in by older manifests; the host turns away any caller but Wangle.AI Media's.
+    // Add-ons) was let in by older manifests; the host turns away any caller but Wange Studio's.
     let ff_manifest = "/home/u/.mozilla/native-messaging-hosts/ai.wangle.media.host.json";
     assert!(answers_for(
         &[ff_manifest, prism_native_host::FIREFOX_EXTENSION_ID],

@@ -1,4 +1,4 @@
-; Wangle.AI Media NSIS installer hooks (included by Tauri's NSIS template).
+; Wange Studio NSIS installer hooks (included by Tauri's NSIS template).
 ; Registers the browser native messaging host and the magnet: link handler for the
 ; current user, and removes them again on uninstall.
 
@@ -45,17 +45,17 @@ ShowInstDetails show
   WriteRegStr HKCU "Software\Classes\magnet\DefaultIcon" "" "$INSTDIR\wangle-media.exe,0"
   WriteRegStr HKCU "Software\Classes\magnet\shell\open\command" "" '"$INSTDIR\wangle-media.exe" "%1"'
   ; Windows offers only registered applications in "Select an app to open this 'magnet' link"
-  ; and in Default apps, once another program has claimed magnet links (#197): Wangle.AI Media's own
+  ; and in Default apps, once another program has claimed magnet links (#197): Wange Studio's own
   ; ProgID, its capabilities, and its entry in RegisteredApplications.
   WriteRegStr HKCU "Software\Classes\Wangle.Media.Magnet" "" "Magnet link"
   WriteRegStr HKCU "Software\Classes\Wangle.Media.Magnet" "URL Protocol" ""
   WriteRegStr HKCU "Software\Classes\Wangle.Media.Magnet\DefaultIcon" "" "$INSTDIR\wangle-media.exe,0"
   WriteRegStr HKCU "Software\Classes\Wangle.Media.Magnet\shell\open\command" "" '"$INSTDIR\wangle-media.exe" "%1"'
-  WriteRegStr HKCU "Software\Wangle.AI Media\Capabilities" "ApplicationName" "Wangle.AI Media"
+  WriteRegStr HKCU "Software\Wangle.AI Media\Capabilities" "ApplicationName" "Wange Studio"
   WriteRegStr HKCU "Software\Wangle.AI Media\Capabilities" "ApplicationDescription" "Download manager for files, videos and torrents"
   WriteRegStr HKCU "Software\Wangle.AI Media\Capabilities" "ApplicationIcon" "$INSTDIR\wangle-media.exe,0"
   WriteRegStr HKCU "Software\Wangle.AI Media\Capabilities\URLAssociations" "magnet" "Wangle.Media.Magnet"
-  WriteRegStr HKCU "Software\RegisteredApplications" "Wangle.AI Media" "Software\Wangle.AI Media\Capabilities"
+  WriteRegStr HKCU "Software\RegisteredApplications" "Wange Studio" "Software\Wangle.AI Media\Capabilities"
 !macroend
 
 !macro NSIS_HOOK_PREUNINSTALL
@@ -66,10 +66,10 @@ ShowInstDetails show
   ReadRegStr $0 HKCU "Software\Classes\magnet\shell\open\command" ""
   StrCmp $0 '"$INSTDIR\wangle-media.exe" "%1"' 0 +2
     DeleteRegKey HKCU "Software\Classes\magnet"
-  ; Wangle.AI Media's registration as a magnet handler (#197), when it belongs to this installation.
+  ; Wange Studio's registration as a magnet handler (#197), when it belongs to this installation.
   ReadRegStr $0 HKCU "Software\Classes\Wangle.Media.Magnet\shell\open\command" ""
   StrCmp $0 '"$INSTDIR\wangle-media.exe" "%1"' 0 +4
     DeleteRegKey HKCU "Software\Classes\Wangle.Media.Magnet"
     DeleteRegKey HKCU "Software\Wangle.AI Media\Capabilities"
-    DeleteRegValue HKCU "Software\RegisteredApplications" "Wangle.AI Media"
+    DeleteRegValue HKCU "Software\RegisteredApplications" "Wange Studio"
 !macroend

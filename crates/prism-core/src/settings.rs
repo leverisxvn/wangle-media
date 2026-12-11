@@ -22,7 +22,7 @@ pub struct Settings {
     pub grabber: Grabber,
     pub antivirus: Antivirus,
     pub video: Video,
-    /// AI agents (MCP) and scripts controlling Wangle.AI Media (#232).
+    /// AI agents (MCP) and scripts controlling Wange Studio (#232).
     pub automation: Automation,
     pub shortcuts: BTreeMap<String, String>,
     pub onboarding_done: bool,
@@ -30,7 +30,7 @@ pub struct Settings {
     pub last_seen_version: String,
 }
 
-/// AI agents and scripts controlling Wangle.AI Media (#232): `prism-native-host mcp` (an MCP server) and
+/// AI agents and scripts controlling Wange Studio (#232): `prism-native-host mcp` (an MCP server) and
 /// its commands (`add`, `list`, ...) talk to the running app; see `manager::control`.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 #[serde(default, rename_all = "camelCase")]
@@ -45,7 +45,7 @@ pub struct General {
     pub launch_at_startup: bool,
     pub start_minimized: bool,
     pub close_to_tray: bool,
-    /// No icon in the notification area. Wangle.AI Media otherwise behaves as usual, so it can still wait
+    /// No icon in the notification area. Wange Studio otherwise behaves as usual, so it can still wait
     /// in the background and starting it again brings the window back.
     pub hide_tray_icon: bool,
     /// Show the "Download File" dialog for downloads captured from the browser.
@@ -66,7 +66,7 @@ pub struct General {
     pub confirm_delete: bool,
     /// Move deleted items to Trash (restorable) instead of forgetting them.
     pub use_trash: bool,
-    /// Look for new Wangle.AI Media versions on start and every few hours.
+    /// Look for new Wange Studio versions on start and every few hours.
     pub check_updates: bool,
     /// Finished downloads whose file was deleted from the computer leave the list (off by default).
     pub remove_deleted_files: bool,
@@ -76,7 +76,7 @@ pub struct General {
     /// UI language code ("en", "cs", "de", "el", "es", "fr", "it", "id", "ja", "pt", "ru", "tr", "vi", "zh", "ar"); empty =
     /// the system's language.
     pub language: String,
-    /// macOS (#34): no Dock icon while Wangle.AI Media waits in the menu bar (it's back while the main
+    /// macOS (#34): no Dock icon while Wange Studio waits in the menu bar (it's back while the main
     /// window is open).
     pub hide_dock_icon: bool,
 }
@@ -149,7 +149,7 @@ pub struct Appearance {
     pub reduce_transparency: bool,
     /// Use the OS window material (Mica / vibrancy) behind the window.
     pub window_material: bool,
-    /// The system's own title bar and window frame instead of Wangle.AI Media's (#236). Not for the mini
+    /// The system's own title bar and window frame instead of Wange Studio's (#236). Not for the mini
     /// window and the drop zone, which are small floating panels.
     pub system_title_bar: bool,
     pub visible_columns: Vec<String>,
@@ -158,7 +158,7 @@ pub struct Appearance {
     /// The sidebar's Categories section (#146). Hidden, downloads still get a category; with
     /// "Sort into category folders" off too, everything goes into the main folder (#180).
     pub show_categories: bool,
-    /// The list Wangle.AI Media opens on: "all" or "unfinished" (#213).
+    /// The list Wange Studio opens on: "all" or "unfinished" (#213).
     pub start_view: String,
     /// Toolbar buttons hidden in Settings › Appearance (#224, #222), by id ("model", "mini"…).
     pub hidden_tools: Vec<String>,
@@ -233,7 +233,7 @@ pub struct Downloads {
     pub speed_limiter_enabled: bool,
     /// Limits offered by the status bar's Limit menu, fastest first.
     pub speed_presets: Vec<u64>,
-    /// Start again what was downloading (or waiting in a queue) when Wangle.AI Media closed (#213).
+    /// Start again what was downloading (or waiting in a queue) when Wange Studio closed (#213).
     pub continue_on_start: bool,
     /// Folders downloads were saved to lately, newest first (the save-folder menus, #212).
     pub recent_dirs: Vec<String>,
@@ -369,11 +369,11 @@ pub struct Capture {
     pub min_size_kb: u64,
     pub bypass_key: BypassKey,
     pub video_button: bool,
-    /// "full" (the "Download" pill) or "compact" (a small round Wangle.AI Media button, #215).
+    /// "full" (the "Download" pill) or "compact" (a small round Wange Studio button, #215).
     pub video_button_style: String,
     /// Show the floating button only for videos at least this many seconds long (0 = always).
     pub video_min_duration_secs: u32,
-    /// The sites whose browser session Wangle.AI Media takes (#268): the cookies and the `Cookie` and
+    /// The sites whose browser session Wange Studio takes (#268): the cookies and the `Cookie` and
     /// `Authorization` headers the extension sends along, for files that need you signed in.
     pub browser_session: SessionSharing,
     /// The sites for [`SessionSharing::Sites`], written like [`Self::excluded_sites`].
@@ -447,7 +447,7 @@ pub struct Sounds {
     /// The "download complete" sound: "classic", one of the app's `complete-<id>.wav`, or
     /// "custom" for `custom_complete`.
     pub complete_sound: String,
-    /// Sound files of the user's own (#67), "" for Wangle.AI Media's: the complete one plays when
+    /// Sound files of the user's own (#67), "" for Wange Studio's: the complete one plays when
     /// `complete_sound` is "custom" (so it can be kept while trying the others).
     pub custom_complete: String,
     pub custom_failed: String,
@@ -471,7 +471,7 @@ impl Sounds {
         (!f.trim().is_empty()).then_some(f.as_str())
     }
 
-    /// Whether `path` is one of the user's own sound files (the only files Wangle.AI Media reads to play).
+    /// Whether `path` is one of the user's own sound files (the only files Wange Studio reads to play).
     pub fn is_custom_file(&self, path: &str) -> bool {
         !path.trim().is_empty()
             && [
@@ -578,7 +578,7 @@ pub struct Video {
     /// Preferred max height ("best" = 0).
     pub preferred_height: u32,
     /// Codec picked when a video has several at the same quality: "av1", "vp9", "h264", or
-    /// empty for Wangle.AI Media's usual order (#152).
+    /// empty for Wange Studio's usual order (#152).
     pub preferred_codec: String,
     pub container: String,
     pub audio_format: String,
@@ -749,7 +749,7 @@ mod tests {
         assert!(s.is_custom_file("/s/q.ogg"));
         assert!(!s.is_custom_file("/etc/passwd"));
         assert!(!s.is_custom_file(""));
-        // Settings saved by an older version keep Wangle.AI Media's sounds.
+        // Settings saved by an older version keep Wange Studio's sounds.
         let old: Sounds = serde_json::from_str(r#"{"completeSound":"kalimba"}"#).unwrap();
         assert_eq!(old.custom_file("complete", &old.complete_sound), None);
     }

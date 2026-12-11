@@ -1,5 +1,5 @@
 //! Agents and scripts (#232): requests to the running app's `/v1/control`, shared by the
-//! command line ([`crate::cli`]) and the MCP server ([`crate::mcp`]). Wangle.AI Media is started (in the
+//! command line ([`crate::cli`]) and the MCP server ([`crate::mcp`]). Wange Studio is started (in the
 //! background) when it isn't running, like the browser extension does.
 
 use crate::ipc::AppClient;
@@ -25,7 +25,7 @@ fn timeout_for(ty: &str) -> Duration {
     }
 }
 
-/// Sends one request. `Ok` is Wangle.AI Media's answer without its `ok`; `Err` says what went wrong.
+/// Sends one request. `Ok` is Wange Studio's answer without its `ok`; `Err` says what went wrong.
 pub fn call(client: &AppClient, request: Value) -> Result<Value, String> {
     let ty = request.get("type").and_then(Value::as_str).unwrap_or("");
     let body = serde_json::to_vec(&request).map_err(|e| e.to_string())?;
@@ -44,7 +44,7 @@ pub fn call(client: &AppClient, request: Value) -> Result<Value, String> {
         .pointer("/error/message")
         .and_then(Value::as_str)
         .or_else(|| reply.get("error").and_then(Value::as_str))
-        .unwrap_or("Wangle.AI Media refused the request")
+        .unwrap_or("Wange Studio refused the request")
         .to_string())
 }
 
@@ -52,14 +52,14 @@ fn describe(code: &str, message: &str) -> String {
     match code {
         // An app from before 1.3.0 has no /v1/control.
         codes::APP_ERROR if message.contains("404") => {
-            "This version of Wangle.AI Media can't be controlled by agents and scripts yet: update Wangle.AI Media."
+            "This version of Wange Studio can't be controlled by agents and scripts yet: update Wange Studio."
                 .into()
         }
-        codes::APP_UNREACHABLE => format!("Wangle.AI Media didn't start: {message}"),
+        codes::APP_UNREACHABLE => format!("Wange Studio didn't start: {message}"),
         codes::UNAUTHORIZED => {
-            "Wangle.AI Media didn't accept the request (restart Wangle.AI Media and try again).".into()
+            "Wange Studio didn't accept the request (restart Wange Studio and try again).".into()
         }
-        codes::TIMEOUT => "Wangle.AI Media didn't answer in time.".into(),
+        codes::TIMEOUT => "Wange Studio didn't answer in time.".into(),
         _ => message.to_string(),
     }
 }

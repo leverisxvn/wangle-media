@@ -179,7 +179,7 @@ export function BrowserConnect({ status, connected, hideOwnStatus }: { status: I
               <li className="bstep bstep--wide">
                 <span className="bstep__n">3</span>
                 <div className="bstep__txt">
-                  <div className="bstep__t">{t("Pick manifest.json in the Wangle.AI Media folder")}</div>
+                  <div className="bstep__t">{t("Pick manifest.json in the Wange Studio folder")}</div>
                   <div className="bstep__d">{pasteHint}</div>
                 </div>
                 <div className="howto__path bstep__full">
@@ -226,7 +226,7 @@ export function BrowserConnect({ status, connected, hideOwnStatus }: { status: I
               <li className="bstep bstep--wide">
                 <span className="bstep__n">3</span>
                 <div className="bstep__txt">
-                  <div className="bstep__t">{t("Click “{button}” and choose the Wangle.AI Media folder", { button: "Load unpacked" })}</div>
+                  <div className="bstep__t">{t("Click “{button}” and choose the Wange Studio folder", { button: "Load unpacked" })}</div>
                   <div className="bstep__d">{pasteHint}</div>
                 </div>
                 <FakeButton label="Load unpacked" />

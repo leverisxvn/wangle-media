@@ -72,7 +72,7 @@ export async function demoBackend(): Promise<Backend> {
 function withWindows(backend: Backend, host: DemoHost): Backend {
   const invoke = (async (cmd: string, args: Record<string, unknown> = {}) => {
     switch (cmd) {
-      // the demo is always the newest Wangle.AI Media: no update banner, no "What's new"
+      // the demo is always the newest Wange Studio: no update banner, no "What's new"
       case "check_update":
         return null;
       case "open_window":

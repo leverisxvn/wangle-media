@@ -946,7 +946,7 @@ pub async fn toggle_dropzone(app: AppHandle) -> CmdResult<bool> {
 #[tauri::command]
 pub async fn main_window_starts_visible(core: State<'_, Core>) -> CmdResult<bool> {
     // The main window is created hidden and the UI shows it after its first paint, unless
-    // Wangle.AI Media started in the background (autostart) or "Start minimized" is on: then it stays
+    // Wange Studio started in the background (autostart) or "Start minimized" is on: then it stays
     // in the tray until the user opens it. A main window created again (after it was closed in
     // the tray, see windows::release_main_later) is one the user asked for.
     use std::sync::atomic::Ordering;
@@ -955,8 +955,8 @@ pub async fn main_window_starts_visible(core: State<'_, Core>) -> CmdResult<bool
         || (!background && !core.settings().general.start_minimized))
 }
 
-/// Identifies this run of Wangle.AI Media, so a main window created again after a while in the tray can
-/// keep choices that last until Wangle.AI Media quits (an update postponed with "Later").
+/// Identifies this run of Wange Studio, so a main window created again after a while in the tray can
+/// keep choices that last until Wange Studio quits (an update postponed with "Later").
 #[tauri::command]
 pub fn app_run_id() -> u64 {
     static RUN: std::sync::OnceLock<u64> = std::sync::OnceLock::new();

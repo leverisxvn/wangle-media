@@ -1,5 +1,5 @@
 //! "Cookies from browser" that yt-dlp can't read (Chrome / Edge on Windows lock and encrypt
-//! them) must not break every video: Wangle.AI Media retries without them and explains the failure.
+//! them) must not break every video: Wange Studio retries without them and explains the failure.
 
 mod common;
 

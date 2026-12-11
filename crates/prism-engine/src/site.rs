@@ -1,5 +1,5 @@
 //! Which addresses make up one site: where the cookies and credentials given for one address
-//! may also go. Browsers decide this with the public-suffix list; Wangle.AI Media has no copy of it, so
+//! may also go. Browsers decide this with the public-suffix list; Wange Studio has no copy of it, so
 //! this is a heuristic that follows the list for the common cases: sibling subdomains are one
 //! site (`www.example.com`, `media.example.com`), tenants of a shared host are not
 //! (`victim.github.io`, `attacker.github.io`), and neither are two names under a country's
@@ -136,7 +136,7 @@ fn is_secure(scheme: &str) -> bool {
 /// Whether the cookies given for `owner` may go with a request to `target`: the same site, and
 /// not from an encrypted connection down to a plain one, where anyone on the way could read them.
 /// This is how a browser treats a site-wide cookie; a host-only one it keeps to its host, which
-/// Wangle.AI Media can't tell from a `Cookie` header.
+/// Wange Studio can't tell from a `Cookie` header.
 pub fn cookies_may_go(owner: &Url, target: &Url) -> bool {
     same_site(owner, target) && (is_secure(target.scheme()) || !is_secure(owner.scheme()))
 }

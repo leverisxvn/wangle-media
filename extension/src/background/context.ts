@@ -24,7 +24,7 @@ export function detectBrowser(): BrowserName {
  * How long a captured download waits for the app (#130, #98): longer than the host takes to
  * start the app (8 s) and the app to try the link (2.5 s). The browser holds its own download
  * meanwhile; the request carries a deadline, after which the app opens no dialog, so a reply
- * that comes too late never leaves both the browser and Wangle.AI Media downloading the file.
+ * that comes too late never leaves both the browser and Wange Studio downloading the file.
  */
 export const CAPTURE_TIMEOUT_MS = 20_000;
 

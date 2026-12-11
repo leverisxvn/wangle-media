@@ -15,7 +15,7 @@ published (pages.yml deletes it before deploying).
   (download faster on pc, chrome download slow fix, resume failed download, download large files,
   how to download magnet links, make torrents download faster, best download manager). Each has a
   visible byline, `published`/`updated` meta (Article JSON-LD), a FAQ and links to the other guides.
-  Rules: solve the reader's problem first and say plainly when Wangle.AI Media does *not* help; facts about other
+  Rules: solve the reader's problem first and say plainly when Wange Studio does *not* help; facts about other
   apps must be checkable and listed under "Sources"; re-check the comparison every few months and bump
   `updated`. No mass-produced pages (Google's scaled-content policy).
 - JSON-LD: `WebSite`, `Person`, `SoftwareApplication`, `SoftwareSourceCode` on the home page
