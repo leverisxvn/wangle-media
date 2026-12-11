@@ -52,10 +52,10 @@ export function Toolbar() {
   const show = (id: ToolbarTool) => !hidden.has(id);
 
   return (
-    <header className="toolbar" data-tauri-drag-region role="toolbar" aria-label={t("Download actions")}>
+    <header className="toolbar" data-tauri-drag-region="deep" role="toolbar" aria-label={t("Download actions")}>
       {/* The buttons that don't fit a narrow window (or long labels) drop out of sight; the
           search and the window buttons always stay (#182), and Settings in the compact view. */}
-      <div className="toolbar__tools" data-tauri-drag-region>
+      <div className="toolbar__tools">
       <button type="button" className="btn btn--primary" onClick={actions.openAddUrl} data-tip={t("Add a download address")} data-kbd="Ctrl N">
         <Icon name="plus" size={16} strokeWidth={2} />
         {t("Add URL")}
@@ -92,7 +92,7 @@ export function Toolbar() {
       )}
       {show("mini") && <IconButton icon="mini-mode" className="toolbar-wide-only" label={t("Mini window")} kbd="Ctrl Shift M" onClick={actions.toggleMini} />}
       </div>
-      <span className="spacer" data-tauri-drag-region />
+      <span className="spacer" aria-hidden="true" />
       <SearchBox />
       {/* Without a tray icon its Quit is gone, so the window has one (#60). */}
       {noTray && <IconButton icon="power" label={t("Quit Wangle.AI Media")} onClick={() => void api.quit()} />}
@@ -141,13 +141,20 @@ function SearchBox() {
   );
 }
 
-function Caption() {
+export function Caption() {
   const [max, setMax] = useState(false);
   useEffect(() => {
-    let off: (() => void) | undefined;
-    void win.isMaximized().then(setMax);
-    void win.onResized(() => void win.isMaximized().then(setMax)).then((u) => (off = u));
-    return () => off?.();
+    let mounted = true;
+    const refresh = async () => {
+      const value = await win.isMaximized();
+      if (mounted) setMax(value);
+    };
+    void refresh();
+    const subscription = win.onResized(refresh);
+    return () => {
+      mounted = false;
+      void subscription.then((off) => off?.());
+    };
   }, []);
   return (
     <div className="caption">

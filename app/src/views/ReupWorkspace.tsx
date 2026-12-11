@@ -10,6 +10,7 @@ import { baseName, describe, isReupJob, kindByName, problemText, type MediaFile,
 import { fullPath } from "../lib/paths";
 import { useApp } from "../lib/store";
 import { attempt, useUi } from "../lib/ui";
+import { Caption } from "./Toolbar";
 
 const VIDEO_EXTS = ["mp4", "m4v", "mkv", "webm", "mov", "avi", "wmv", "flv", "mpg", "mpeg", "ts", "mts", "m2ts", "3gp", "ogv", "vob", "f4v"];
 
@@ -161,7 +162,7 @@ export function ReupWorkspace() {
 
   return (
     <div className="reup-ws">
-      <header className="reup-ws__bar" data-tauri-drag-region>
+      <header className="reup-ws__bar" data-tauri-drag-region="deep">
         <div className="reup-ws__title">
           <button type="button" className="btn btn--icon btn--sm btn--ghost" aria-label={t("Back to list")} data-tip={t("Back to list")} onClick={() => useApp.getState().setView({ kind: "all" })}>
             <Icon name="arrow-left" size={16} />
@@ -175,6 +176,7 @@ export function ReupWorkspace() {
             importVideos(Array.from(e.target.files ?? [], (f) => f.name));
             e.target.value = "";
           }} />}
+          <Caption />
         </div>
       </header>
 

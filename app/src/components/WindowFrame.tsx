@@ -65,9 +65,9 @@ export function WindowFrame({ kind, title, icon, actions, onClose, minimizable, 
   const frame = (
     <div className={`wframe glass-strong ${className ?? ""}`}>
       {!bare && (
-        <header className="wtitle" data-tauri-drag-region>
+        <header className="wtitle" data-tauri-drag-region="deep">
           {icon}
-          <span className="wtitle__text" data-tauri-drag-region>
+          <span className="wtitle__text">
             {title}
           </span>
           {actions}

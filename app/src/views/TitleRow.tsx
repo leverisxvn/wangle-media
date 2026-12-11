@@ -63,7 +63,7 @@ export function TitleRow() {
 
   return (
     <div className="titlerow">
-      <div className="titlerow__text">
+      <div className="titlerow__text" data-tauri-drag-region="deep">
         <h1>{title}</h1>
         <div className="sub tnum">
           {t("{count} items", { count: stats.total })}

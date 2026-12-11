@@ -135,7 +135,7 @@
   overflow: hidden;
 }
 .toolbar .btn--primary { margin-inline-end: 8px; padding: 0 12px 0 10px; flex: none; white-space: nowrap; }
-.toolbar .spacer { flex: 1; align-self: stretch; }
+.toolbar .spacer { flex: 1; align-self: stretch; min-width: 24px; }
 .toolbar .tb-btn { flex: none; }
 /* The search gives way first, then the buttons drop out. */
 .search { width: 248px; margin-inline-end: 6px; flex: 0 1000 248px; min-width: 140px; }

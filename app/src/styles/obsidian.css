@@ -46,6 +46,7 @@
   display: grid;
   place-items: center;
   overflow: hidden;
+  pointer-events: none;
   border-radius: inherit;
   isolation: isolate;
 }

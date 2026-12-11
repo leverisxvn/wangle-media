@@ -347,6 +347,8 @@
 .reup-ws__title, .reup-ws__actions { display: flex; align-items: center; gap: 6px; }
 .reup-ws__title h1 { margin: 0; font-size: 15px; font-weight: 650; white-space: nowrap; }
 .reup-ws__actions { margin-inline-start: auto; }
+.reup-ws__actions .caption { height: 34px; margin-inline-start: 6px; }
+.reup-ws__actions .caption__btn { width: 36px; }
 .reup-ws__picker { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 480px; flex: 1; }
 .reup-ws__select { flex: 1; min-width: 0; height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--control-bg); color: var(--text-primary); font: inherit; font-size: 12.5px; }
 .reup-ws__body { min-height: 0; min-width: 0; overflow: auto; padding: 14px 16px 18px; }

@@ -136,9 +136,9 @@ export function Sidebar() {
 
   return (
     <aside className="sidebar glass" aria-label={t("Library")} data-collapsed={rail || undefined}>
-      <div className="brand" data-tauri-drag-region>
+      <div className="brand" data-tauri-drag-region="deep">
         <BrandTile size={28} />
-        <span className="brand__name" data-tauri-drag-region>
+        <span className="brand__name">
           Wangle.AI Media
         </span>
         <button
